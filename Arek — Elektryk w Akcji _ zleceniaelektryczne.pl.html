@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Arek — Elektryk w Akcji | zleceniaelektryczne.pl</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #0f172a;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            color: #f8fafc;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        #wrapper {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        #wrapper.pseudo-fullscreen {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            background: #0f172a;
+        }
+        #game-frame {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0f172a;
+            overflow: hidden;
+        }
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            touch-action: none;
+            background: #0a192f;
+        }
+        /* Top HUD */
+        #hud {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            pointer-events: none;
+            z-index: 15;
+            font-weight: 800;
+            font-size: clamp(0.75rem, 1.7vw, 0.95rem);
+        }
+        .hud-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .hud-pill {
+            background: rgba(15, 23, 42, 0.84);
+            border: 2px solid rgba(250, 204, 21, 0.6);
+            border-radius: 999px;
+            padding: 5px 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #f8fafc;
+            white-space: nowrap;
+        }
+        .hud-pill.name-pill {
+            background: rgba(250, 204, 21, 0.16);
+            color: #facc15;
+            letter-spacing: 0.5px;
+        }
+        .hud-pill.level-pill {
+            border-color: rgba(56, 189, 248, 0.75);
+            color: #38bdf8;
+        }
+        .hud-btn {
+            pointer-events: auto;
+            cursor: pointer;
+            background: rgba(15, 23, 42, 0.88);
+            border: 2px solid rgba(250, 204, 21, 0.75);
+            color: #facc15;
+            border-radius: 999px;
+            height: 36px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.86rem;
+        }
+        .hud-btn:hover {
+            background: rgba(250, 204, 21, 0.22);
+        }
+        .hud-btn:active {
+            transform: scale(0.95);
+        }
+        #btn-mute {
+            width: 36px;
+            padding: 0;
+            font-size: 1.05rem;
+        }
+        /* Overlays */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.88);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 30;
+            pointer-events: auto;
+        }
+        .overlay.hidden {
+            display: none;
+            pointer-events: none;
+        }
+        .brand-badge {
+            display: inline-block;
+            background: rgba(250, 204, 21, 0.14);
+            border: 2px solid #facc15;
+            color: #facc15;
+            font-weight: 800;
+            font-size: clamp(0.75rem, 1.8vw, 0.95rem);
+            padding: 4px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .title {
+            font-size: clamp(1.85rem, 5vw, 3.3rem);
+            font-weight: 900;
+            color: #facc15;
+            text-shadow: 0 4px 0 #854d0e;
+            margin: 0 0 10px;
+        }
+        .subtitle {
+            font-size: clamp(0.9rem, 2.1vw, 1.12rem);
+            color: #e2e8f0;
+            max-width: 600px;
+            margin: 0 0 16px;
+            line-height: 1.45;
+        }
+        .tips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: clamp(0.74rem, 1.6vw, 0.86rem);
+        }
+        .tip {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+        }
+        .action-btn {
+            pointer-events: auto;
+            cursor: pointer;
+            background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+            color: #0f172a;
+            font-family: inherit;
+            font-size: clamp(1.05rem, 2.4vw, 1.38rem);
+            font-weight: 900;
+            padding: 13px 38px;
+            border-radius: 999px;
+            border: 3px solid #fef9c3;
+            box-shadow: 0 5px 0 #854d0e;
+            letter-spacing: 0.6px;
+        }
+        .action-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #854d0e;
+        }
+        .secondary-btn {
+            pointer-events: auto;
+            cursor: pointer;
+            background: rgba(15, 23, 42, 0.9);
+            color: #facc15;
+            font-family: inherit;
+            font-size: clamp(0.9rem, 2vw, 1.02rem);
+            font-weight: 800;
+            padding: 12px 22px;
+            border-radius: 999px;
+            border: 2px solid rgba(250, 204, 21, 0.75);
+        }
+        .brand-footer {
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+        .brand-footer span {
+            color: #facc15;
+            font-weight: 800;
+        }
+        /* Mobile touch controls */
+        #controls {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            right: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            pointer-events: none;
+            z-index: 20;
+        }
+        .dpad {
+            display: flex;
+            gap: 12px;
+            pointer-events: auto;
+        }
+        .ctrl-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2.5px solid rgba(250, 204, 21, 0.72);
+            background: rgba(15, 23, 42, 0.5);
+            color: #facc15;
+            font-family: inherit;
+            font-size: 1.4rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            touch-action: none;
+            pointer-events: auto;
+        }
+        .ctrl-btn.pressed, .ctrl-btn:active {
+            background: rgba(250, 204, 21, 0.92);
+            color: #0f172a;
+        }
+        .ctrl-btn.jump-btn {
+            width: 76px;
+            height: 76px;
+            font-size: 0.9rem;
+            background: rgba(234, 179, 8, 0.65);
+            color: #0f172a;
+            border-color: rgba(254, 249, 195, 0.9);
+        }
+        .controls-hint {
+            font-size: 0.78rem;
+            color: rgba(226, 232, 240, 0.85);
+            font-weight: 700;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        @media (max-width: 700px) {
+            .controls-hint { display: none; }
+            .fs-label { display: none; }
+            #btn-fullscreen { width: 36px; padding: 0; }
+            .ctrl-btn { width: 54px; height: 54px; font-size: 1.25rem; }
+            .ctrl-btn.jump-btn { width: 68px; height: 68px; font-size: 0.82rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="wrapper">
+    <div id="game-frame">
+        <!-- Top HUD -->
+        <div id="hud">
+            <div class="hud-group">
+                <div class="hud-pill name-pill">⚡ AREK</div>
+                <div class="hud-pill" title="Życia"><span id="hud-lives">❤️❤️❤️</span></div>
+                <div class="hud-pill" title="Zebrane narzędzia"><span>🔧</span> <span id="hud-tools">0</span></div>
+                <div class="hud-pill" title="Punkty"><span>PKT:</span> <span id="hud-score">0</span></div>
+            </div>
+            <div class="hud-group">
+                <div class="hud-pill level-pill" id="hud-level">1. Śródmieście</div>
+                <button type="button" id="btn-mute" class="hud-btn" title="Dźwięk" aria-label="Dźwięk">🔊</button>
+                <button type="button" id="btn-fullscreen" class="hud-btn" title="Pełny ekran (F)" aria-label="Pełny ekran">
+                    <span id="fs-icon">⛶</span>
+                    <span class="fs-label" id="fs-label">Pełny ekran</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-overlay" class="overlay">
+            <div class="brand-badge">⚡ zleceniaelektryczne.pl</div>
+            <h1 class="title">Arek — Elektryk w Akcji</h1>
+            <p class="subtitle">
+                Pomóż Arkowi wykonać zlecenia w całej Warszawie — od Śródmieścia, przez Wolę, aż po nocną Pragę!
+                Zbieraj śrubokręty, obcinaczki boczne i żarówki LED, unikaj błyskawic oraz skrzynek bezpieczników i włącz główną rozdzielnicę.
+            </p>
+            <div class="tips">
+                <span class="tip">← → / A D : Bieg</span>
+                <span class="tip">↑ / W / Spacja : Skok</span>
+                <span class="tip">Śrubokręt +100</span>
+                <span class="tip">Obcinaczki +150</span>
+                <span class="tip">LED +300</span>
+                <span class="tip">F : Pełny ekran</span>
+            </div>
+            <div class="btn-row">
+                <button type="button" id="btn-play" class="action-btn">ZAGRAJ</button>
+                <button type="button" id="btn-start-fs" class="secondary-btn">⛶ Pełny ekran</button>
+            </div>
+            <div class="brand-footer">Oficjalna mini-gra dla <span>zleceniaelektryczne.pl</span></div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-overlay" class="overlay hidden">
+            <div class="brand-badge">⚡ zleceniaelektryczne.pl</div>
+            <h1 class="title" style="color:#f87171; text-shadow:0 4px 0 #7f1d1d;">Awaria zasilania!</h1>
+            <p class="subtitle" id="gameover-text">Arek stracił wszystkie życia. Spróbuj ponownie!</p>
+            <button type="button" id="btn-retry" class="action-btn">ZAGRAJ PONOWNIE</button>
+            <div class="brand-footer">Szukasz elektryka w Warszawie? <span>zleceniaelektryczne.pl</span></div>
+        </div>
+
+        <!-- Level Clear / Victory Screen -->
+        <div id="win-overlay" class="overlay hidden">
+            <div class="brand-badge">⚡ zleceniaelektryczne.pl</div>
+            <h1 class="title" id="win-title">Zlecenie gotowe!</h1>
+            <p class="subtitle" id="win-text">Arek włączył rozdzielnicę — zasilanie działa!</p>
+            <button type="button" id="btn-next" class="action-btn">NASTĘPNY POZIOM</button>
+            <div class="brand-footer">Pewna energia na <span>zleceniaelektryczne.pl</span></div>
+        </div>
+
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+        <!-- Mobile Touch Controls -->
+        <div id="controls">
+            <div class="dpad">
+                <button type="button" id="btn-left" class="ctrl-btn" aria-label="W lewo">◀</button>
+                <button type="button" id="btn-right" class="ctrl-btn" aria-label="W prawo">▶</button>
+            </div>
+            <div class="controls-hint">← → / A D : Bieg • ↑ / W / Spacja : Skok • F : Pełny ekran</div>
+            <button type="button" id="btn-jump" class="ctrl-btn jump-btn" aria-label="Skok">SKOK</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    "use strict";
+
+    // =========================================================================
+    // 1. WEB AUDIO API (Safely wrapped, unlocked on first user gesture)
+    // =========================================================================
+    var audioCtx = null;
+    var muted = false;
+
+    function unlockAudio() {
+        try {
+            if (!audioCtx) {
+                var AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === "suspended") {
+                audioCtx.resume().catch(function () {});
+            }
+        } catch (e) {}
+    }
+
+    function playTone(f1, f2, dur, type, vol) {
+        try {
+            if (muted || !audioCtx || audioCtx.state !== "running") return;
+            var now = audioCtx.currentTime;
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = type || "sine";
+            osc.frequency.setValueAtTime(f1, now);
+            if (f2 !== f1) {
+                osc.frequency.exponentialRampToValueAtTime(Math.max(40, f2), now + dur);
+            }
+            gain.gain.setValueAtTime(vol || 0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + dur);
+        } catch (e) {}
+    }
+
+    var sfx = {
+        jump: function () { playTone(240, 520, 0.14, "triangle", 0.11); },
+        screwdriver: function () {
+            playTone(580, 760, 0.08, "sine", 0.11);
+            setTimeout(function () { playTone(820, 1080, 0.12, "sine", 0.11); }, 55);
+        },
+        pliers: function () {
+            playTone(460, 680, 0.07, "triangle", 0.12);
+            setTimeout(function () { playTone(740, 980, 0.11, "triangle", 0.12); }, 55);
+        },
+        led: function () {
+            [523, 659, 784, 1046].forEach(function (n, i) {
+                setTimeout(function () { playTone(n, n * 1.03, 0.12, "triangle", 0.11); }, i * 48);
+            });
+        },
+        block: function () { playTone(165, 320, 0.1, "square", 0.07); },
+        zap: function () { playTone(860, 140, 0.16, "sawtooth", 0.065); },
+        stomp: function () {
+            playTone(260, 100, 0.12, "sawtooth", 0.1);
+            setTimeout(function () { playTone(360, 520, 0.1, "triangle", 0.09); }, 55);
+        },
+        hurt: function () { playTone(240, 75, 0.28, "sawtooth", 0.13); },
+        win: function () {
+            [440, 554, 659, 880].forEach(function (n, i) {
+                setTimeout(function () { playTone(n, n, 0.2, "triangle", 0.13); }, i * 110);
+            });
+        }
+    };
+
+    var btnMute = document.getElementById("btn-mute");
+    btnMute.addEventListener("click", function () {
+        muted = !muted;
+        btnMute.textContent = muted ? "🔇" : "🔊";
+        unlockAudio();
+    });
+
+    // =========================================================================
+    // 2. FULLSCREEN API + SAFE .pseudo-fullscreen FALLBACK
+    // =========================================================================
+    var wrapperEl = document.getElementById("wrapper");
+    var btnFullscreen = document.getElementById("btn-fullscreen");
+    var btnStartFs = document.getElementById("btn-start-fs");
+    var fsLabel = document.getElementById("fs-label");
+    var fsIcon = document.getElementById("fs-icon");
+    var pseudoFullscreen = false;
+
+    function isNativeFullscreen() {
+        try {
+            return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function updateFsUI() {
+        var active = isNativeFullscreen() || pseudoFullscreen;
+        fsLabel.textContent = active ? "Wyjdź" : "Pełny ekran";
+        fsIcon.textContent = active ? "🗗" : "⛶";
+        btnStartFs.textContent = active ? "🗗 Wyjdź z pełnego ekranu" : "⛶ Pełny ekran";
+    }
+
+    function toggleFullscreen() {
+        unlockAudio();
+        try {
+            if (isNativeFullscreen()) {
+                var exitFn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+                if (exitFn) exitFn.call(document);
+                pseudoFullscreen = false;
+                wrapperEl.classList.remove("pseudo-fullscreen");
+                updateFsUI();
+                return;
+            }
+            if (pseudoFullscreen) {
+                pseudoFullscreen = false;
+                wrapperEl.classList.remove("pseudo-fullscreen");
+                updateFsUI();
+                return;
+            }
+            var reqFn = wrapperEl.requestFullscreen || wrapperEl.webkitRequestFullscreen || wrapperEl.msRequestFullscreen;
+            if (reqFn) {
+                var res = reqFn.call(wrapperEl);
+                if (res && typeof res.catch === "function") {
+                    res.then(updateFsUI).catch(function () {
+                        pseudoFullscreen = true;
+                        wrapperEl.classList.add("pseudo-fullscreen");
+                        updateFsUI();
+                    });
+                    return;
+                }
+                updateFsUI();
+                return;
+            }
+        } catch (e) {}
+        pseudoFullscreen = true;
+        wrapperEl.classList.add("pseudo-fullscreen");
+        updateFsUI();
+    }
+
+    btnFullscreen.addEventListener("click", toggleFullscreen);
+    btnStartFs.addEventListener("click", toggleFullscreen);
+    document.addEventListener("fullscreenchange", updateFsUI);
+    document.addEventListener("webkitfullscreenchange", updateFsUI);
+
+    // =========================================================================
+    // 3. CANVAS, CONSTANTS & GAME STATE
+    // =========================================================================
+    var canvas = document.getElementById("gameCanvas");
+    var ctx = canvas.getContext("2d");
+    var W = 960;
+    var H = 540;
+    var GROUND_Y = 486;
+    var GRAVITY = 0.62;
+
+    var hudLives = document.getElementById("hud-lives");
+    var hudTools = document.getElementById("hud-tools");
+    var hudScore = document.getElementById("hud-score");
+    var hudLevel = document.getElementById("hud-level");
+    var startOverlay = document.getElementById("start-overlay");
+    var gameoverOverlay = document.getElementById("gameover-overlay");
+    var winOverlay = document.getElementById("win-overlay");
+    var gameoverText = document.getElementById("gameover-text");
+    var winTitle = document.getElementById("win-title");
+    var winText = document.getElementById("win-text");
+    var btnNext = document.getElementById("btn-next");
+
+    var state = "menu"; // "menu" | "playing" | "gameover" | "win"
+    var levelIndex = 0;
+    var score = 0;
+    var toolsCollected = 0;
+    var lives = 3;
+    var cameraX = 0;
+    var elapsed = 0;
+    var lastTime = 0;
+    var boltTimer = 2.2;
+    var switchOn = false;
+
+    var levelWidth = 2750;
+    var platforms = [];
+    var blocks = [];
+    var items = [];
+    var enemies = [];
+    var fuses = [];
+    var bolts = [];
+    var particles = [];
+    var popups = [];
+    var stars = [];
+    var goal = { x: 2560, y: GROUND_Y - 128, w: 96, h: 128 };
+
+    // Hero: Arek
+    var player = {
+        x: 70, y: GROUND_Y - 54,
+        w: 34, h: 52,
+        vx: 0, vy: 0,
+        speed: 5.0,
+        jumpPower: -13.4,
+        onGround: false,
+        facing: 1,
+        walkAnim: 0,
+        invuln: 0
+    };
+
+    var input = { left: false, right: false, jump: false };
+
+    // Pre-generate deterministic stars for night level
+    for (var st = 0; st < 65; st++) {
+        stars.push({
+            x: (st * 137) % W,
+            y: 22 + ((st * 73) % 210),
+            r: (st % 3 === 0) ? 1.8 : 1.1,
+            phase: st * 0.7
+        });
+    }
+
+    // =========================================================================
+    // 4. LEVEL BUILDERS (3 Warsaw-themed handcrafted levels)
+    // =========================================================================
+    function addGround(x, w) {
+        platforms.push({ x: x, y: GROUND_Y, w: w, h: H - GROUND_Y + 40, kind: "ground" });
+    }
+    function addPlat(x, y, w) {
+        platforms.push({ x: x, y: y, w: w, h: 24, kind: "float" });
+    }
+    function addBlock(x, y, content) {
+        blocks.push({ x: x, y: y, w: 44, h: 44, content: content, hit: false, bump: 0 });
+    }
+    function addItem(x, y, type) {
+        items.push({
+            x: x, y: y, r: 16, type: type || "screwdriver",
+            collected: false, vy: 0, phase: Math.random() * Math.PI * 2
+        });
+    }
+    function addFuse(x) {
+        fuses.push({ x: x, y: GROUND_Y - 38, w: 36, h: 38 });
+    }
+    function addEnemy(x, minX, maxX, spd) {
+        enemies.push({
+            x: x, y: GROUND_Y - 30, w: 34, h: 30,
+            minX: minX, maxX: maxX,
+            vx: spd || 1.6,
+            alive: true, deadTimer: 0
+        });
+    }
+
+    var LEVELS = [
+        {
+            name: "1. Śródmieście",
+            skyTop: "#0284c7",
+            skyMid: "#38bdf8",
+            skyBottom: "#bae6fd",
+            buildingFar: "#475569",
+            buildingNear: "#1e293b",
+            windowColor: "rgba(254, 240, 138, 0.35)",
+            isNight: false,
+            isSunset: false,
+            boltInterval: 2.35,
+            boltSpeed: 6.2,
+            width: 2750,
+            build: function () {
+                addGround(0, 620);
+                addGround(720, 580);
+                addGround(1400, 600);
+                addGround(2100, 650);
+
+                addPlat(280, GROUND_Y - 120, 150);
+                addPlat(500, GROUND_Y - 210, 125);
+                addPlat(850, GROUND_Y - 130, 160);
+                addPlat(1110, GROUND_Y - 215, 140);
+                addPlat(1520, GROUND_Y - 135, 180);
+                addPlat(1790, GROUND_Y - 215, 150);
+                addPlat(2190, GROUND_Y - 130, 155);
+
+                addBlock(210, GROUND_Y - 155, "pliers");
+                addBlock(910, GROUND_Y - 265, "led");
+                addBlock(1590, GROUND_Y - 270, "pliers");
+                addBlock(2245, GROUND_Y - 260, "screwdriver");
+
+                addItem(170, GROUND_Y - 40, "screwdriver");
+                addItem(325, GROUND_Y - 158, "pliers");
+                addItem(385, GROUND_Y - 158, "screwdriver");
+                addItem(560, GROUND_Y - 248, "led");
+                addItem(780, GROUND_Y - 40, "screwdriver");
+                addItem(900, GROUND_Y - 168, "pliers");
+                addItem(960, GROUND_Y - 168, "screwdriver");
+                addItem(1180, GROUND_Y - 255, "led");
+                addItem(1460, GROUND_Y - 40, "pliers");
+                addItem(1580, GROUND_Y - 172, "screwdriver");
+                addItem(1640, GROUND_Y - 172, "pliers");
+                addItem(1865, GROUND_Y - 255, "led");
+                addItem(2160, GROUND_Y - 40, "screwdriver");
+                addItem(2265, GROUND_Y - 168, "pliers");
+
+                addFuse(465);
+                addFuse(1495);
+                addFuse(1920);
+
+                addEnemy(350, 220, 560, 1.45);
+                addEnemy(920, 740, 1240, 1.75);
+                addEnemy(1660, 1420, 1890, 1.6);
+                addEnemy(2280, 2120, 2460, 1.85);
+
+                goal = { x: 2560, y: GROUND_Y - 128, w: 96, h: 128 };
+            }
+        },
+        {
+            name: "2. Wola",
+            skyTop: "#4c1d95",
+            skyMid: "#c2410c",
+            skyBottom: "#fcd34d",
+            buildingFar: "#3b0764",
+            buildingNear: "#1e1b4b",
+            windowColor: "rgba(253, 224, 71, 0.7)",
+            isNight: false,
+            isSunset: true,
+            boltInterval: 1.75,
+            boltSpeed: 7.4,
+            width: 2950,
+            build: function () {
+                addGround(0, 480);
+                addGround(590, 420);
+                addGround(1120, 390);
+                addGround(1630, 460);
+                addGround(2200, 750);
+
+                addPlat(230, GROUND_Y - 125, 140);
+                addPlat(450, GROUND_Y - 215, 130);
+                addPlat(710, GROUND_Y - 135, 160);
+                addPlat(980, GROUND_Y - 220, 140);
+                addPlat(1260, GROUND_Y - 140, 150);
+                addPlat(1490, GROUND_Y - 235, 130);
+                addPlat(1790, GROUND_Y - 140, 170);
+                addPlat(2040, GROUND_Y - 205, 140);
+                addPlat(2340, GROUND_Y - 135, 160);
+
+                addBlock(280, GROUND_Y - 265, "led");
+                addBlock(770, GROUND_Y - 270, "pliers");
+                addBlock(1320, GROUND_Y - 275, "led");
+                addBlock(1850, GROUND_Y - 275, "pliers");
+                addBlock(2400, GROUND_Y - 270, "led");
+
+                addItem(150, GROUND_Y - 40, "screwdriver");
+                addItem(280, GROUND_Y - 165, "pliers");
+                addItem(330, GROUND_Y - 165, "screwdriver");
+                addItem(515, GROUND_Y - 255, "led");
+                addItem(760, GROUND_Y - 175, "pliers");
+                addItem(820, GROUND_Y - 175, "screwdriver");
+                addItem(1050, GROUND_Y - 260, "led");
+                addItem(1330, GROUND_Y - 180, "pliers");
+                addItem(1555, GROUND_Y - 275, "led");
+                addItem(1700, GROUND_Y - 40, "screwdriver");
+                addItem(1850, GROUND_Y - 180, "pliers");
+                addItem(2110, GROUND_Y - 245, "led");
+                addItem(2420, GROUND_Y - 175, "screwdriver");
+                addItem(2620, GROUND_Y - 40, "led");
+
+                addFuse(385);
+                addFuse(880);
+                addFuse(1400);
+                addFuse(1960);
+                addFuse(2520);
+
+                addEnemy(290, 120, 440, 1.9);
+                addEnemy(720, 610, 960, 1.8);
+                addEnemy(1240, 1140, 1460, 2.0);
+                addEnemy(1770, 1650, 2020, 1.9);
+                addEnemy(2360, 2220, 2650, 2.2);
+
+                goal = { x: 2770, y: GROUND_Y - 128, w: 96, h: 128 };
+            }
+        },
+        {
+            name: "3. Praga / Nocne Awarie",
+            skyTop: "#020617",
+            skyMid: "#0f172a",
+            skyBottom: "#1e1b4b",
+            buildingFar: "#0f172a",
+            buildingNear: "#020617",
+            windowColor: "rgba(250, 204, 21, 0.9)",
+            isNight: true,
+            isSunset: false,
+            boltInterval: 1.35,
+            boltSpeed: 8.6,
+            width: 3100,
+            build: function () {
+                addGround(0, 440);
+                addGround(560, 360);
+                addGround(1040, 340);
+                addGround(1520, 380);
+                addGround(2040, 420);
+                addGround(2580, 520);
+
+                addPlat(210, GROUND_Y - 125, 130);
+                addPlat(430, GROUND_Y - 215, 140);
+                addPlat(680, GROUND_Y - 135, 150);
+                addPlat(900, GROUND_Y - 230, 140);
+                addPlat(1170, GROUND_Y - 135, 150);
+                addPlat(1390, GROUND_Y - 230, 130);
+                addPlat(1660, GROUND_Y - 140, 150);
+                addPlat(1880, GROUND_Y - 220, 140);
+                addPlat(2180, GROUND_Y - 140, 160);
+                addPlat(2420, GROUND_Y - 210, 140);
+
+                addBlock(480, GROUND_Y - 335, "led");
+                addBlock(740, GROUND_Y - 265, "pliers");
+                addBlock(1230, GROUND_Y - 265, "screwdriver");
+                addBlock(1710, GROUND_Y - 270, "led");
+                addBlock(2240, GROUND_Y - 270, "pliers");
+
+                addItem(140, GROUND_Y - 40, "screwdriver");
+                addItem(270, GROUND_Y - 165, "led");
+                addItem(495, GROUND_Y - 255, "pliers");
+                addItem(745, GROUND_Y - 175, "led");
+                addItem(970, GROUND_Y - 270, "screwdriver");
+                addItem(1245, GROUND_Y - 175, "pliers");
+                addItem(1455, GROUND_Y - 270, "screwdriver");
+                addItem(1735, GROUND_Y - 180, "led");
+                addItem(1950, GROUND_Y - 260, "pliers");
+                addItem(2260, GROUND_Y - 180, "led");
+                addItem(2490, GROUND_Y - 250, "led");
+                addItem(2700, GROUND_Y - 40, "screwdriver");
+                addItem(2760, GROUND_Y - 40, "pliers");
+
+                addFuse(335);
+                addFuse(825);
+                addFuse(1305);
+                addFuse(1805);
+                addFuse(2360);
+
+                addEnemy(260, 120, 400, 2.15);
+                addEnemy(660, 580, 880, 2.05);
+                addEnemy(1120, 1060, 1340, 2.25);
+                addEnemy(1620, 1540, 1860, 2.15);
+                addEnemy(2120, 2060, 2400, 2.35);
+                addEnemy(2680, 2600, 2850, 2.35);
+
+                goal = { x: 2910, y: GROUND_Y - 128, w: 96, h: 128 };
+            }
+        }
+    ];
+
+    function loadLevel(idx) {
+        platforms = [];
+        blocks = [];
+        items = [];
+        enemies = [];
+        fuses = [];
+        bolts = [];
+        particles = [];
+        popups = [];
+        switchOn = false;
+
+        var lvl = LEVELS[idx];
+        levelWidth = lvl.width;
+        boltTimer = lvl.boltInterval;
+        lvl.build();
+
+        player.x = 70;
+        player.y = GROUND_Y - player.h - 2;
+        player.vx = 0;
+        player.vy = 0;
+        player.facing = 1;
+        player.onGround = false;
+        player.invuln = 0;
+        cameraX = 0;
+        updateHUD();
+    }
+
+    function updateHUD() {
+        hudLives.textContent = lives > 0 ? "❤️".repeat(lives) : "💔";
+        hudTools.textContent = String(toolsCollected);
+        hudScore.textContent = String(score);
+        hudLevel.textContent = LEVELS[levelIndex].name;
+    }
+
+    function spawnParticles(x, y, color, count) {
+        for (var i = 0; i < count; i++) {
+            var ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+            var spd = 1.8 + Math.random() * 3.6;
+            particles.push({
+                x: x, y: y,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd - 1.5,
+                color: color,
+                size: 3 + Math.random() * 3.5,
+                life: 0.5, maxLife: 0.5
+            });
+        }
+    }
+
+    function addPopup(x, y, text, color) {
+        popups.push({ x: x, y: y, text: text, color: color || "#facc15", life: 0.8 });
+    }
+
+    function overlap(a, b) {
+        return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    }
+
+    function hurtPlayer(fall) {
+        if (!fall && player.invuln > 0) return;
+        sfx.hurt();
+        lives--;
+        updateHUD();
+        if (lives <= 0) {
+            state = "gameover";
+            gameoverText.textContent = "Arek zebrał " + toolsCollected + " narzędzi i zdobył " + score + " pkt. Spróbuj ponownie!";
+            gameoverOverlay.classList.remove("hidden");
+            return;
+        }
+        if (fall) {
+            player.x = 70;
+            player.y = GROUND_Y - player.h - 20;
+            player.vx = 0;
+            player.vy = 0;
+            cameraX = 0;
+            bolts = [];
+        } else {
+            player.vy = -8.5;
+            player.vx = -player.facing * 4.2;
+        }
+        player.invuln = 1.4;
+        spawnParticles(player.x + player.w / 2, player.y + player.h / 2, "#f87171", 12);
+    }
+
+    function spawnBolt() {
+        var lvl = LEVELS[levelIndex];
+        var targetX = Math.max(80, Math.min(levelWidth - 180, player.x + (Math.random() * 360 - 60)));
+        bolts.push({
+            x: targetX, y: 0, w: 22, h: 48,
+            warnTimer: 0.78, speed: lvl.boltSpeed
+        });
+    }
+
+    // =========================================================================
+    // 5. PHYSICS & GAMEPLAY UPDATE
+    // =========================================================================
+    function update(dt) {
+        var step = dt * 60;
+        elapsed += dt;
+        if (state !== "playing") return;
+
+        if (input.left) {
+            player.vx = -player.speed;
+            player.facing = -1;
+            player.walkAnim += 0.25 * step;
+        } else if (input.right) {
+            player.vx = player.speed;
+            player.facing = 1;
+            player.walkAnim += 0.25 * step;
+        } else {
+            player.vx *= Math.pow(0.72, step);
+            if (Math.abs(player.vx) < 0.15) player.vx = 0;
+        }
+
+        if (input.jump && player.onGround) {
+            player.vy = player.jumpPower;
+            player.onGround = false;
+            sfx.jump();
+            spawnParticles(player.x + player.w / 2, player.y + player.h, "#cbd5e1", 6);
+        }
+
+        player.vy += GRAVITY * step;
+        if (player.vy > 14) player.vy = 14;
+
+        // Horizontal collisions
+        player.x += player.vx * step;
+        if (player.x < 0) player.x = 0;
+        if (player.x + player.w > levelWidth) player.x = levelWidth - player.w;
+
+        var solids = platforms.concat(blocks);
+        for (var i = 0; i < solids.length; i++) {
+            var s = solids[i];
+            if (overlap(player, s)) {
+                if (player.vx > 0) player.x = s.x - player.w;
+                else if (player.vx < 0) player.x = s.x + s.w;
+                player.vx = 0;
+            }
+        }
+
+        // Vertical collisions
+        player.y += player.vy * step;
+        player.onGround = false;
+        for (var j = 0; j < solids.length; j++) {
+            var sv = solids[j];
+            if (overlap(player, sv)) {
+                if (player.vy > 0) {
+                    player.y = sv.y - player.h;
+                    player.vy = 0;
+                    player.onGround = true;
+                } else if (player.vy < 0) {
+                    player.y = sv.y + sv.h;
+                    player.vy = 0;
+                    if (sv.content && !sv.hit) {
+                        sv.hit = true;
+                        sv.bump = -10;
+                        sfx.block();
+                        items.push({
+                            x: sv.x + sv.w / 2,
+                            y: sv.y - 20,
+                            r: 16,
+                            type: sv.content,
+                            collected: false,
+                            vy: -5.5,
+                            phase: 0
+                        });
+                        spawnParticles(sv.x + sv.w / 2, sv.y, "#facc15", 10);
+                    }
+                }
+            }
+        }
+
+        for (var bi = 0; bi < blocks.length; bi++) {
+            if (blocks[bi].bump < 0) {
+                blocks[bi].bump += 1.2 * step;
+                if (blocks[bi].bump > 0) blocks[bi].bump = 0;
+            }
+        }
+
+        if (player.y > H + 70) {
+            hurtPlayer(true);
+            return;
+        }
+        if (player.invuln > 0) player.invuln = Math.max(0, player.invuln - dt);
+
+        // Falling lightning bolts
+        boltTimer -= dt;
+        if (boltTimer <= 0) {
+            spawnBolt();
+            boltTimer = LEVELS[levelIndex].boltInterval + Math.random() * 0.5;
+        }
+        for (var k = bolts.length - 1; k >= 0; k--) {
+            var b = bolts[k];
+            if (b.warnTimer > 0) {
+                b.warnTimer -= dt;
+                if (b.warnTimer <= 0) sfx.zap();
+            } else {
+                b.y += b.speed * step;
+                if (overlap(player, { x: b.x - 8, y: b.y, w: 16, h: b.h })) {
+                    hurtPlayer(false);
+                    bolts.splice(k, 1);
+                    continue;
+                }
+                if (b.y > GROUND_Y) {
+                    spawnParticles(b.x, GROUND_Y, "#38bdf8", 8);
+                    bolts.splice(k, 1);
+                }
+            }
+        }
+
+        // Collectibles (Screwdrivers, Pliers, LED Bulbs)
+        for (var m = 0; m < items.length; m++) {
+            var it = items[m];
+            if (it.collected) continue;
+            if (it.vy !== 0) {
+                it.y += it.vy * step;
+                it.vy += 0.38 * step;
+                if (it.vy > 0) {
+                    for (var p = 0; p < platforms.length; p++) {
+                        var pl = platforms[p];
+                        if (it.x > pl.x && it.x < pl.x + pl.w && it.y + it.r >= pl.y && it.y < pl.y + 20) {
+                            it.y = pl.y - it.r;
+                            it.vy = 0;
+                        }
+                    }
+                }
+            }
+            var dist = Math.hypot((player.x + player.w / 2) - it.x, (player.y + player.h / 2) - it.y);
+            if (dist < it.r + 24) {
+                it.collected = true;
+                if (it.type === "led") {
+                    score += 300;
+                    sfx.led();
+                    spawnParticles(it.x, it.y, "#4ade80", 14);
+                    addPopup(it.x, it.y - 12, "+300 LED", "#4ade80");
+                } else if (it.type === "pliers") {
+                    toolsCollected++;
+                    score += 150;
+                    sfx.pliers();
+                    spawnParticles(it.x, it.y, "#fb7185", 10);
+                    addPopup(it.x, it.y - 12, "+150 Obcinaczki", "#fda4af");
+                } else {
+                    toolsCollected++;
+                    score += 100;
+                    sfx.screwdriver();
+                    spawnParticles(it.x, it.y, "#facc15", 8);
+                    addPopup(it.x, it.y - 12, "+100 Śrubokręt", "#facc15");
+                }
+                updateHUD();
+            }
+        }
+
+        // Sparkling fuse boxes
+        for (var f = 0; f < fuses.length; f++) {
+            var fu = fuses[f];
+            if (overlap(player, { x: fu.x + 5, y: fu.y + 6, w: fu.w - 10, h: fu.h - 6 })) {
+                hurtPlayer(false);
+            }
+        }
+
+        // Short-circuit enemies
+        for (var e = 0; e < enemies.length; e++) {
+            var en = enemies[e];
+            if (!en.alive) {
+                if (en.deadTimer > 0) en.deadTimer -= dt;
+                continue;
+            }
+            en.x += en.vx * step;
+            if (en.x <= en.minX || en.x + en.w >= en.maxX) en.vx *= -1;
+            if (overlap(player, en)) {
+                var stomp = player.vy > 0 && (player.y + player.h - player.vy) <= en.y + 18;
+                if (stomp) {
+                    en.alive = false;
+                    en.deadTimer = 0.4;
+                    player.vy = -9.6;
+                    score += 200;
+                    updateHUD();
+                    sfx.stomp();
+                    spawnParticles(en.x + en.w / 2, en.y + en.h / 2, "#38bdf8", 12);
+                    addPopup(en.x + en.w / 2, en.y - 10, "+200", "#38bdf8");
+                } else {
+                    hurtPlayer(false);
+                }
+            }
+        }
+
+        // Goal switchboard
+        if (overlap(player, goal)) {
+            switchOn = true;
+            sfx.win();
+            score += 500;
+            updateHUD();
+            state = "win";
+            if (levelIndex < LEVELS.length - 1) {
+                winTitle.textContent = "Zlecenie gotowe!";
+                winText.textContent = "Arek włączył rozdzielnicę w dzielnicy " + LEVELS[levelIndex].name.slice(3) + "! Wynik: " + score + " pkt • Narzędzia: " + toolsCollected + ".";
+                btnNext.textContent = "NASTĘPNY POZIOM";
+            } else {
+                winTitle.textContent = "Zlecenie gotowe!";
+                winText.textContent = "Brawo! Arek wykonał wszystkie 3 zlecenia w Warszawie! Wynik: " + score + " pkt • Narzędzia: " + toolsCollected + ".";
+                btnNext.textContent = "ZAGRAJ PONOWNIE";
+            }
+            winOverlay.classList.remove("hidden");
+        }
+
+        // Smooth camera
+        var target = player.x - W * 0.35;
+        cameraX += (target - cameraX) * Math.min(1, 0.14 * step);
+        if (cameraX < 0) cameraX = 0;
+        if (cameraX > levelWidth - W) cameraX = levelWidth - W;
+
+        particles = particles.filter(function (pt) {
+            pt.x += pt.vx * step;
+            pt.y += pt.vy * step;
+            pt.vy += 0.15 * step;
+            pt.life -= dt;
+            return pt.life > 0;
+        });
+        popups = popups.filter(function (pp) {
+            pp.y -= 1.2 * step;
+            pp.life -= dt;
+            return pp.life > 0;
+        });
+    }
+
+    // =========================================================================
+    // 6. DRAWING: WARSAW SKYLINE, ITEMS, AREK & EFFECTS
+    // =========================================================================
+    function roundRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+    }
+
+    function drawSkyAndWarsaw(lvl) {
+        // Sky gradient
+        var sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+        sky.addColorStop(0, lvl.skyTop);
+        sky.addColorStop(0.58, lvl.skyMid);
+        sky.addColorStop(1, lvl.skyBottom);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        // Sun / Moon / Stars
+        if (lvl.isNight) {
+            ctx.fillStyle = "#f8fafc";
+            for (var s = 0; s < stars.length; s++) {
+                var st = stars[s];
+                ctx.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(elapsed * 2 + st.phase));
+                ctx.beginPath();
+                ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = "#fef9c3";
+            ctx.beginPath();
+            ctx.arc(820, 86, 32, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = lvl.skyTop;
+            ctx.beginPath();
+            ctx.arc(834, 78, 28, 0, Math.PI * 2);
+            ctx.fill();
+        } else if (lvl.isSunset) {
+            ctx.fillStyle = "rgba(254, 240, 138, 0.9)";
+            ctx.beginPath();
+            ctx.arc(760, 220, 56, 0, Math.PI * 2);
+            ctx.fill();
+        } else {
+            ctx.fillStyle = "rgba(254, 249, 195, 0.92)";
+            ctx.beginPath();
+            ctx.arc(820, 88, 38, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Far parallax layer: Varso/Złota 44 inspired towers & Pałac Kultury i Nauki
+        var farOffset = -(cameraX * 0.16) % 1080;
+        for (var rep = -1; rep <= 1; rep++) {
+            var ox = farOffset + rep * 1080;
+
+            ctx.fillStyle = lvl.buildingFar;
+
+            // Classic block left
+            ctx.fillRect(ox + 20, GROUND_Y - 135, 95, 135);
+            // Modern glass tower (Varso-inspired)
+            ctx.beginPath();
+            ctx.moveTo(ox + 155, GROUND_Y);
+            ctx.lineTo(ox + 155, GROUND_Y - 255);
+            ctx.lineTo(ox + 215, GROUND_Y - 275);
+            ctx.lineTo(ox + 215, GROUND_Y);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillRect(ox + 190, GROUND_Y - 345, 5, 80); // spire
+
+            // Apartment blocks
+            ctx.fillRect(ox + 245, GROUND_Y - 155, 85, 155);
+            ctx.fillRect(ox + 345, GROUND_Y - 125, 75, 125);
+
+            // PAŁAC KULTURY I NAUKI (PKiN)
+            var px = ox + 465;
+            // Base hall
+            ctx.fillRect(px, GROUND_Y - 82, 168, 82);
+            // Side wings
+            ctx.fillRect(px + 22, GROUND_Y - 130, 124, 52);
+            // Mid stepped tower
+            ctx.fillRect(px + 46, GROUND_Y - 210, 76, 86);
+            // Clock tower
+            ctx.fillRect(px + 60, GROUND_Y - 266, 48, 60);
+            // Upper crown
+            ctx.fillRect(px + 72, GROUND_Y - 294, 24, 30);
+            // Famous spire
+            ctx.beginPath();
+            ctx.moveTo(px + 78, GROUND_Y - 294);
+            ctx.lineTo(px + 84, GROUND_Y - 375);
+            ctx.lineTo(px + 90, GROUND_Y - 294);
+            ctx.closePath();
+            ctx.fill();
+
+            // Clock face on PKiN
+            ctx.fillStyle = lvl.isNight ? "#fef08a" : "#e2e8f0";
+            ctx.beginPath();
+            ctx.arc(px + 84, GROUND_Y - 238, 10, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#0f172a";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(px + 84, GROUND_Y - 238);
+            ctx.lineTo(px + 84, GROUND_Y - 245);
+            ctx.moveTo(px + 84, GROUND_Y - 238);
+            ctx.lineTo(px + 89, GROUND_Y - 236);
+            ctx.stroke();
+
+            ctx.fillStyle = lvl.buildingFar;
+            // Złota 44 inspired curved sail tower
+            ctx.beginPath();
+            ctx.moveTo(ox + 685, GROUND_Y);
+            ctx.lineTo(ox + 685, GROUND_Y - 225);
+            ctx.quadraticCurveTo(ox + 715, GROUND_Y - 265, ox + 755, GROUND_Y - 245);
+            ctx.lineTo(ox + 755, GROUND_Y);
+            ctx.closePath();
+            ctx.fill();
+
+            // More city blocks
+            ctx.fillRect(ox + 790, GROUND_Y - 175, 90, 175);
+            ctx.fillRect(ox + 905, GROUND_Y - 140, 120, 140);
+
+            // Lit windows
+            ctx.fillStyle = lvl.windowColor;
+            for (var wy = GROUND_Y - 120; wy < GROUND_Y - 20; wy += 20) {
+                for (var wx = ox + 34; wx < ox + 102; wx += 18) ctx.fillRect(wx, wy, 7, 10);
+                for (var wx2 = ox + 258; wx2 < ox + 320; wx2 += 18) ctx.fillRect(wx2, wy, 7, 10);
+                for (var wx3 = ox + 802; wx3 < ox + 870; wx3 += 18) ctx.fillRect(wx3, wy, 7, 10);
+                for (var wx4 = ox + 920; wx4 < ox + 1010; wx4 += 20) ctx.fillRect(wx4, wy, 8, 10);
+            }
+            for (var twy = GROUND_Y - 240; twy < GROUND_Y - 30; twy += 18) {
+                ctx.fillRect(ox + 168, twy, 34, 4);
+                ctx.fillRect(ox + 700, twy + 15, 38, 5);
+            }
+        }
+
+        // Near parallax layer: Wisła river & cable-stayed bridge silhouette
+        var bridgeOffset = -(cameraX * 0.34) % 960;
+        ctx.fillStyle = lvl.isNight ? "rgba(14, 116, 144, 0.28)" : "rgba(14, 165, 233, 0.25)";
+        ctx.fillRect(0, GROUND_Y - 26, W, 26);
+
+        ctx.strokeStyle = lvl.buildingNear;
+        ctx.fillStyle = lvl.buildingNear;
+        for (var br = -1; br <= 1; br++) {
+            var bx = bridgeOffset + br * 960;
+            // Bridge deck
+            ctx.fillRect(bx, GROUND_Y - 34, 960, 10);
+            // Pylon arch
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.moveTo(bx + 420, GROUND_Y);
+            ctx.lineTo(bx + 455, GROUND_Y - 125);
+            ctx.lineTo(bx + 490, GROUND_Y);
+            ctx.stroke();
+            // Cables
+            ctx.lineWidth = 2;
+            for (var c = 1; c <= 4; c++) {
+                ctx.beginPath();
+                ctx.moveTo(bx + 455, GROUND_Y - 115 + c * 8);
+                ctx.lineTo(bx + 455 - c * 62, GROUND_Y - 34);
+                ctx.moveTo(bx + 455, GROUND_Y - 115 + c * 8);
+                ctx.lineTo(bx + 455 + c * 62, GROUND_Y - 34);
+                ctx.stroke();
+            }
+            if (lvl.isNight) {
+                ctx.fillStyle = "#facc15";
+                for (var lx = bx + 40; lx < bx + 940; lx += 90) {
+                    ctx.beginPath();
+                    ctx.arc(lx, GROUND_Y - 38, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.fillStyle = lvl.buildingNear;
+            }
+        }
+    }
+
+    function drawItem(it) {
+        var my = it.y + (it.vy === 0 ? Math.sin(elapsed * 5 + it.phase) * 3 : 0);
+        ctx.save();
+        ctx.translate(it.x, my);
+        if (it.type === "led") {
+            // Green LED bulb
+            ctx.fillStyle = "rgba(74, 222, 128, 0.28)";
+            ctx.beginPath(); ctx.arc(0, -3, 19, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#4ade80";
+            ctx.beginPath(); ctx.arc(0, -4, 11, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#bbf7d0";
+            ctx.beginPath(); ctx.arc(-4, -8, 3.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#94a3b8";
+            roundRect(-5, 6, 10, 8, 2); ctx.fill();
+        } else if (it.type === "pliers") {
+            // Side-cutting pliers (obcinaczki boczne) with red/blue insulated handles
+            ctx.rotate(-0.35);
+            // Red handle
+            ctx.strokeStyle = "#ef4444";
+            ctx.lineWidth = 4.5;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(-12, 11);
+            ctx.quadraticCurveTo(-8, 2, -2, -2);
+            ctx.stroke();
+            // Blue handle
+            ctx.strokeStyle = "#3b82f6";
+            ctx.beginPath();
+            ctx.moveTo(12, 11);
+            ctx.quadraticCurveTo(8, 2, 2, -2);
+            ctx.stroke();
+            // Metallic pivot & jaws
+            ctx.fillStyle = "#cbd5e1";
+            ctx.beginPath();
+            ctx.arc(0, -3, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(-4, -4);
+            ctx.lineTo(-2, -14);
+            ctx.lineTo(0, -7);
+            ctx.lineTo(2, -14);
+            ctx.lineTo(4, -4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = "#475569";
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+        } else {
+            // Insulated screwdriver (śrubokręt)
+            ctx.rotate(-0.65);
+            ctx.fillStyle = "#facc15";
+            roundRect(-13, -5, 13, 10, 3); ctx.fill();
+            ctx.fillStyle = "#ef4444";
+            ctx.fillRect(-5, -5, 5, 10);
+            ctx.fillStyle = "#e2e8f0";
+            ctx.fillRect(0, -2, 14, 4);
+            ctx.fillStyle = "#64748b";
+            ctx.fillRect(13, -2.5, 3, 5);
+        }
+        ctx.restore();
+    }
+
+    function draw() {
+        var lvl = LEVELS[levelIndex];
+        drawSkyAndWarsaw(lvl);
+
+        ctx.save();
+        ctx.translate(-Math.floor(cameraX), 0);
+
+        // Ground & floating platforms
+        for (var pi = 0; pi < platforms.length; pi++) {
+            var pl = platforms[pi];
+            if (pl.kind === "ground") {
+                ctx.fillStyle = "#1e293b";
+                ctx.fillRect(pl.x, pl.y, pl.w, pl.h);
+                ctx.fillStyle = "#334155";
+                for (var tx = pl.x + 12; tx < pl.x + pl.w - 16; tx += 44) {
+                    ctx.fillRect(tx, pl.y + 20, 22, 10);
+                }
+                ctx.fillStyle = "#facc15";
+                ctx.fillRect(pl.x, pl.y, pl.w, 12);
+                ctx.fillStyle = "#0f172a";
+                for (var sx = pl.x; sx < pl.x + pl.w; sx += 28) {
+                    ctx.beginPath();
+                    ctx.moveTo(sx, pl.y);
+                    ctx.lineTo(sx + 14, pl.y);
+                    ctx.lineTo(sx + 6, pl.y + 12);
+                    ctx.lineTo(sx - 8, pl.y + 12);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            } else {
+                ctx.fillStyle = "#334155";
+                roundRect(pl.x, pl.y, pl.w, pl.h, 6);
+                ctx.fill();
+                ctx.strokeStyle = "#facc15";
+                ctx.lineWidth = 2;
+                roundRect(pl.x, pl.y, pl.w, pl.h, 6);
+                ctx.stroke();
+                ctx.fillStyle = "#38bdf8";
+                ctx.fillRect(pl.x + 8, pl.y + 4, pl.w - 16, 4);
+            }
+        }
+
+        // Interactive ⚡ blocks
+        for (var bi = 0; bi < blocks.length; bi++) {
+            var bl = blocks[bi];
+            var by = bl.y + bl.bump;
+            ctx.fillStyle = bl.hit ? "#475569" : "#facc15";
+            roundRect(bl.x, by, bl.w, bl.h, 7);
+            ctx.fill();
+            ctx.strokeStyle = bl.hit ? "#334155" : "#ca8a04";
+            ctx.lineWidth = 4;
+            roundRect(bl.x, by, bl.w, bl.h, 7);
+            ctx.stroke();
+            if (!bl.hit) {
+                ctx.fillStyle = "#0f172a";
+                ctx.font = "bold 24px sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText("⚡", bl.x + bl.w / 2, by + bl.h / 2 + 1);
+            }
+        }
+
+        // Collectibles
+        for (var ii = 0; ii < items.length; ii++) {
+            if (!items[ii].collected) drawItem(items[ii]);
+        }
+
+        // Sparkling fuse boxes
+        for (var fi = 0; fi < fuses.length; fi++) {
+            var fu = fuses[fi];
+            ctx.fillStyle = "#64748b";
+            roundRect(fu.x, fu.y, fu.w, fu.h, 5); ctx.fill();
+            ctx.strokeStyle = "#ef4444";
+            ctx.lineWidth = 3;
+            roundRect(fu.x, fu.y, fu.w, fu.h, 5); ctx.stroke();
+            ctx.fillStyle = (Math.floor(elapsed * 10) % 2 === 0) ? "#ef4444" : "#fde047";
+            ctx.beginPath(); ctx.arc(fu.x + fu.w / 2, fu.y + 12, 6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "bold 12px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("⚡", fu.x + fu.w / 2, fu.y + 30);
+        }
+
+        // Falling lightning bolts
+        for (var ki = 0; ki < bolts.length; ki++) {
+            var bt = bolts[ki];
+            if (bt.warnTimer > 0) {
+                if (Math.floor(elapsed * 18) % 2 === 0) {
+                    ctx.strokeStyle = "rgba(250, 204, 21, 0.65)";
+                    ctx.setLineDash([8, 8]);
+                    ctx.lineWidth = 3;
+                    ctx.beginPath(); ctx.moveTo(bt.x, 0); ctx.lineTo(bt.x, GROUND_Y); ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = "#facc15";
+                    ctx.font = "bold 22px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("⚠", bt.x, 38);
+                }
+            } else {
+                ctx.fillStyle = "#e0f2fe";
+                ctx.strokeStyle = "#38bdf8";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(bt.x + 6, bt.y);
+                ctx.lineTo(bt.x - 10, bt.y + 22);
+                ctx.lineTo(bt.x + 2, bt.y + 22);
+                ctx.lineTo(bt.x - 8, bt.y + 48);
+                ctx.lineTo(bt.x + 12, bt.y + 18);
+                ctx.lineTo(bt.x, bt.y + 18);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            }
+        }
+
+        // Goal switchboard (Rozdzielnica)
+        ctx.fillStyle = "#475569";
+        roundRect(goal.x, goal.y, goal.w, goal.h, 8); ctx.fill();
+        ctx.strokeStyle = switchOn ? "#4ade80" : "#facc15";
+        ctx.lineWidth = 4;
+        roundRect(goal.x, goal.y, goal.w, goal.h, 8); ctx.stroke();
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("ZLECENIE", goal.x + goal.w / 2, goal.y + 24);
+        ctx.fillText("GOTOWE", goal.x + goal.w / 2, goal.y + 38);
+        ctx.fillStyle = switchOn ? "#fde047" : "#334155";
+        ctx.beginPath(); ctx.arc(goal.x + goal.w / 2, goal.y - 16, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(goal.x + goal.w / 2 - 8, goal.y + 52, 16, 52);
+        ctx.fillStyle = switchOn ? "#4ade80" : "#ef4444";
+        roundRect(goal.x + goal.w / 2 - 14, switchOn ? goal.y + 56 : goal.y + 84, 28, 16, 4); ctx.fill();
+
+        // Short-circuit enemies
+        for (var ei = 0; ei < enemies.length; ei++) {
+            var en = enemies[ei];
+            if (!en.alive && en.deadTimer <= 0) continue;
+            ctx.save();
+            ctx.translate(en.x + en.w / 2, en.y + en.h / 2);
+            if (!en.alive) ctx.scale(1.3, 0.3);
+            ctx.fillStyle = "#38bdf8";
+            ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#fde047";
+            ctx.lineWidth = 3;
+            for (var r = 0; r < 6; r++) {
+                var a = elapsed * 10 + (r * Math.PI) / 3;
+                ctx.beginPath();
+                ctx.moveTo(Math.cos(a) * 10, Math.sin(a) * 10);
+                ctx.lineTo(Math.cos(a) * 18, Math.sin(a) * 18);
+                ctx.stroke();
+            }
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(-6, -4, 4, 4);
+            ctx.fillRect(2, -4, 4, 4);
+            ctx.restore();
+        }
+
+        // Hero: AREK
+        if (player.invuln === 0 || Math.floor(player.invuln * 14) % 2 === 0) {
+            // Crisp name tag above Arek
+            ctx.font = "bold 12px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+            roundRect(player.x + player.w / 2 - 21, player.y - 24, 42, 16, 5);
+            ctx.fill();
+            ctx.fillStyle = "#facc15";
+            ctx.fillText("AREK", player.x + player.w / 2, player.y - 12);
+
+            ctx.save();
+            ctx.translate(player.x + player.w / 2, player.y + player.h);
+            if (player.facing < 0) ctx.scale(-1, 1);
+            var swing = !player.onGround ? 5 : (Math.abs(player.vx) > 0.3 ? Math.sin(player.walkAnim) * 6 : 0);
+
+            // Boots
+            ctx.fillStyle = "#0f172a";
+            roundRect(-10 - swing, -9, 11, 9, 3); ctx.fill();
+            roundRect(2 + swing, -9, 11, 9, 3); ctx.fill();
+
+            // Blue overalls
+            ctx.fillStyle = "#2563eb";
+            roundRect(-12, -30, 24, 22, 4); ctx.fill();
+
+            // Tool belt
+            ctx.fillStyle = "#78350f";
+            ctx.fillRect(-13, -18, 26, 6);
+            ctx.fillStyle = "#facc15";
+            ctx.fillRect(-3, -18, 6, 6);
+
+            // Arm + tiny screwdriver
+            ctx.fillStyle = "#38bdf8";
+            roundRect(-5 + swing * 0.5, -28, 10, 14, 4); ctx.fill();
+            ctx.fillStyle = "#e2e8f0";
+            ctx.fillRect(6 + swing * 0.5, -22, 10, 3);
+            ctx.fillStyle = "#facc15";
+            ctx.fillRect(3 + swing * 0.5, -24, 5, 7);
+
+            // Head
+            ctx.fillStyle = "#fed7aa";
+            ctx.beginPath(); ctx.arc(0, -39, 11.5, 0, Math.PI * 2); ctx.fill();
+
+            // Eye
+            ctx.fillStyle = "#0f172a";
+            ctx.beginPath(); ctx.arc(5, -39, 2.2, 0, Math.PI * 2); ctx.fill();
+
+            // Yellow safety helmet
+            ctx.fillStyle = "#facc15";
+            ctx.beginPath(); ctx.arc(0, -42, 13.5, Math.PI, 0); ctx.closePath(); ctx.fill();
+            ctx.fillRect(-16, -43, 32, 5);
+            ctx.restore();
+        }
+
+        // Particles
+        for (var c = 0; c < particles.length; c++) {
+            var pt = particles[c];
+            ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+            ctx.fillStyle = pt.color;
+            ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Floating score popups
+        ctx.font = "bold 18px sans-serif";
+        ctx.textAlign = "center";
+        for (var q = 0; q < popups.length; q++) {
+            var pp = popups[q];
+            ctx.globalAlpha = Math.min(1, pp.life * 1.8);
+            ctx.fillStyle = "#0f172a";
+            ctx.fillText(pp.text, pp.x + 2, pp.y + 2);
+            ctx.fillStyle = pp.color;
+            ctx.fillText(pp.text, pp.x, pp.y);
+        }
+        ctx.globalAlpha = 1;
+
+        ctx.restore();
+    }
+
+    function loop(ts) {
+        if (!lastTime) lastTime = ts;
+        var dt = Math.min(0.05, Math.max(0.001, (ts - lastTime) / 1000));
+        lastTime = ts;
+        update(dt);
+        draw();
+        requestAnimationFrame(loop);
+    }
+
+    // =========================================================================
+    // 7. CONTROLS & BUTTON HANDLERS
+    // =========================================================================
+    function startNewGame() {
+        unlockAudio();
+        startOverlay.classList.add("hidden");
+        gameoverOverlay.classList.add("hidden");
+        winOverlay.classList.add("hidden");
+        levelIndex = 0;
+        score = 0;
+        toolsCollected = 0;
+        lives = 3;
+        loadLevel(0);
+        state = "playing";
+    }
+
+    function nextOrRestart() {
+        unlockAudio();
+        winOverlay.classList.add("hidden");
+        if (levelIndex < LEVELS.length - 1) {
+            levelIndex++;
+        } else {
+            levelIndex = 0;
+            score = 0;
+            toolsCollected = 0;
+            lives = 3;
+        }
+        loadLevel(levelIndex);
+        state = "playing";
+    }
+
+    document.getElementById("btn-play").addEventListener("click", startNewGame);
+    document.getElementById("btn-retry").addEventListener("click", startNewGame);
+    document.getElementById("btn-next").addEventListener("click", nextOrRestart);
+
+    window.addEventListener("keydown", function (e) {
+        unlockAudio();
+        if (e.code === "KeyF") {
+            e.preventDefault();
+            toggleFullscreen();
+            return;
+        }
+        if ((e.code === "Space" || e.code === "Enter") && state !== "playing") {
+            e.preventDefault();
+            if (state === "win") nextOrRestart();
+            else startNewGame();
+            return;
+        }
+        if (["ArrowLeft", "ArrowRight", "ArrowUp", "Space"].indexOf(e.code) !== -1) {
+            e.preventDefault();
+        }
+        if (e.code === "ArrowLeft" || e.code === "KeyA") input.left = true;
+        if (e.code === "ArrowRight" || e.code === "KeyD") input.right = true;
+        if (e.code === "ArrowUp" || e.code === "KeyW" || e.code === "Space") input.jump = true;
+    }, { passive: false });
+
+    window.addEventListener("keyup", function (e) {
+        if (e.code === "ArrowLeft" || e.code === "KeyA") input.left = false;
+        if (e.code === "ArrowRight" || e.code === "KeyD") input.right = false;
+        if (e.code === "ArrowUp" || e.code === "KeyW" || e.code === "Space") input.jump = false;
+    });
+
+    function bindControl(id, key) {
+        var el = document.getElementById(id);
+        var down = function (e) {
+            if (e && e.cancelable) e.preventDefault();
+            unlockAudio();
+            input[key] = true;
+            el.classList.add("pressed");
+        };
+        var up = function (e) {
+            if (e && e.cancelable) e.preventDefault();
+            input[key] = false;
+            el.classList.remove("pressed");
+        };
+        el.addEventListener("pointerdown", down);
+        el.addEventListener("pointerup", up);
+        el.addEventListener("pointercancel", up);
+        el.addEventListener("pointerleave", up);
+        el.addEventListener("touchstart", down, { passive: false });
+        el.addEventListener("touchend", up, { passive: false });
+        el.addEventListener("touchcancel", up, { passive: false });
+    }
+    bindControl("btn-left", "left");
+    bindControl("btn-right", "right");
+    bindControl("btn-jump", "jump");
+
+    // Immediate initialization (no window.onload dependency)
+    loadLevel(0);
+    requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
