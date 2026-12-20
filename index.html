@@ -17,7 +17,6 @@
         .card-glow-green:hover { box-shadow: 0 0 20px rgba(34, 197, 94, 0.2); border-color: #22c55e; transform: translateY(-2px); }
         .hidden { display: none; }
         .map-container { filter: grayscale(1) invert(0.92) contrast(1.2); }
-        .text-glow { text-shadow: 0 0 10px rgba(234, 179, 8, 0.5); }
         input, textarea, select { background-color: #1f2937 !important; border: 1px solid #374151 !important; color: white !important; }
         input:focus, textarea:focus, select:focus { border-color: #eab308 !important; outline: none; }
         main { flex: 1; }
@@ -76,7 +75,6 @@
     <!-- Header -->
     <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40 pt-7 sm:pt-0">
         <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            
             <!-- Logo strony -->
             <div class="flex items-center space-x-2 cursor-pointer" onclick="showPage('home')">
                 <div class="bg-yellow-500 text-slate-900 w-8 h-8 rounded-lg flex items-center justify-center shadow-[0_0_15px_#eab308] shrink-0">
@@ -86,14 +84,22 @@
             </div>
 
             <!-- Menu Nawigacji -->
-            <nav class="hidden md:flex space-x-6 text-xs font-bold uppercase italic">
+            <nav class="hidden md:flex items-center space-x-6 text-xs font-bold uppercase italic">
                 <button onclick="showPage('home')" class="hover:text-yellow-500 transition">Giełda</button>
                 <button onclick="showPage('prices')" class="hover:text-yellow-500 transition">Cennik</button>
+                <button onclick="showPage('game')" class="text-yellow-400 hover:text-yellow-300 transition">
+                    <i class="fa fa-gamepad mr-1"></i>Gra
+                </button>
                 <button onclick="showPage('contact')" class="hover:text-yellow-500 transition">Kontakt</button>
                 <button onclick="showPage('add')" class="bg-yellow-500 text-slate-900 px-4 py-2 rounded-full hover:bg-yellow-400 transition">Dodaj ogłoszenie</button>
             </nav>
 
-            <button class="md:hidden text-yellow-500 text-2xl" onclick="showPage('add')"><i class="fa fa-plus-circle"></i></button>
+            <div class="flex md:hidden items-center gap-3">
+                <button class="text-yellow-400 text-xs font-black uppercase italic" onclick="showPage('game')">
+                    <i class="fa fa-gamepad mr-1"></i>Gra
+                </button>
+                <button class="text-yellow-500 text-2xl" onclick="showPage('add')"><i class="fa fa-plus-circle"></i></button>
+            </div>
         </div>
     </header>
 
@@ -115,7 +121,7 @@
             </div>
 
             <!-- SEKCJA ZLECENIA (KLIENT ZLECA) -->
-            <div class="max-w-2xl mx-auto mb-10">
+            <div class="max-w-2xl mx-auto mb-10 space-y-4">
                 <div class="flex items-center gap-3 mb-4">
                     <span class="text-yellow-500 text-xs font-black uppercase italic tracking-widest"><i class="fa fa-briefcase mr-1"></i> Najnowsze Zlecenia</span>
                     <div class="h-[1px] bg-slate-800 flex-grow"></div>
@@ -129,47 +135,41 @@
                     <h3 class="text-lg font-black uppercase italic mb-1">Awaria - brak prądu</h3>
                     <p class="text-blue-400 text-[10px] font-bold uppercase mb-4"><i class="fa fa-map-marker-alt mr-1"></i> Wrocław (Krzyki)</p>
                     <p class="text-slate-400 text-xs italic mb-6 leading-relaxed">Wyrzuca różnicówkę przy próbie włączenia światła w kuchni. Pilne.</p>
-                    
+
                     <div id="box-3">
                         <button onclick="unlockContact('3', 'Wersja testowa')" class="w-full bg-blue-600 hover:bg-blue-500 text-white py-4 rounded-xl font-black text-[10px] uppercase italic transition shadow-lg">
-                            Pokaż numer telefonu 
+                            Pokaż numer telefonu
                         </button>
                     </div>
-    </div>
-</div>
-  
-</div>
+                </div>
 
+                <!-- POZOSTAŁE OGŁOSZENIA -->
+                <div class="card-glow-green p-6 rounded-2xl border border-slate-800">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="bg-green-500/20 text-green-400 text-[9px] font-black uppercase px-2 py-1 rounded border border-green-500/30 italic">
+                            PRZYJMĘ ZLECENIA / PODWYKONAWSTWO
+                        </span>
+                        <span class="text-slate-500 text-[9px] font-bold uppercase">Wolne terminy</span>
+                    </div>
 
-                    <!-- POZOSTAŁE OGŁOSZENIA -->
-                    <div class="card-glow-green p-6 rounded-2xl border border-slate-800">
-                        <div class="flex justify-between items-center mb-4">
-                            <span class="bg-green-500/20 text-green-400 text-[9px] font-black uppercase px-2 py-1 rounded border border-green-500/30 italic">
-                                PRZYJMĘ ZLECENIA / PODWYKONAWSTWO
-                            </span>
-                            <span class="text-slate-500 text-[9px] font-bold uppercase">Wolne terminy</span>
-                        </div>
-                        
-                        <h3 class="text-lg font-black uppercase italic mb-1 text-white">
-                            Elektryka, teletechnika, montaż kamer i sieci internetowych
-                        </h3>
-                        
-                        <p class="text-green-400 text-[10px] font-bold uppercase mb-4">
-                            <i class="fa fa-map-marker-alt mr-1"></i> Warszawa | Katowice | Wrocław i okolice
-                        </p>
-                        
-                        <p class="text-slate-400 text-xs italic mb-6 leading-relaxed">
-                            Przyjmę zlecenia oraz podwykonawstwo w zakresie instalacji elektrycznych i teletechnicznych. Oferuję profesjonalny montaż kamer (monitoring CCTV), wykonywanie oraz konfigurowanie sieci internetowych (LAN/Wi-Fi), a także pełny zakres prac elektrycznych. Szybka realizacja i rzetelne wykonanie.
-                        </p>
-                        
-                        <div id="box-p2">
-                            <button onclick="unlockContact('p2', ' Wkrótce')" class="w-full bg-green-600 hover:bg-green-500 text-white py-4 rounded-xl font-black text-[10px] uppercase italic transition shadow-lg">
-                                Pokaż numer do fachowca
-                            </button>
-                        </div>
-</div>
+                    <h3 class="text-lg font-black uppercase italic mb-1 text-white">
+                        Elektryka, teletechnika, montaż kamer i sieci internetowych
+                    </h3>
 
-</div>
+                    <p class="text-green-400 text-[10px] font-bold uppercase mb-4">
+                        <i class="fa fa-map-marker-alt mr-1"></i> Warszawa | Katowice | Wrocław i okolice
+                    </p>
+
+                    <p class="text-slate-400 text-xs italic mb-6 leading-relaxed">
+                        Przyjmę zlecenia oraz podwykonawstwo w zakresie instalacji elektrycznych i teletechnicznych. Oferuję profesjonalny montaż kamer (monitoring CCTV), wykonywanie oraz konfigurowanie sieci internetowych (LAN/Wi-Fi), a także pełny zakres prac elektrycznych. Szybka realizacja i rzetelne wykonanie.
+                    </p>
+
+                    <div id="box-p2">
+                        <button onclick="unlockContact('p2', 'Wkrótce')" class="w-full bg-green-600 hover:bg-green-500 text-white py-4 rounded-xl font-black text-[10px] uppercase italic transition shadow-lg">
+                            Pokaż numer do fachowca
+                        </button>
+                    </div>
+                </div>
             </div>
 
             <!-- SEKCJA TABLICA: SZUKAM PRACY / PODWYKONAWSTWA -->
@@ -179,56 +179,35 @@
                     <div class="h-[1px] bg-slate-800 flex-grow"></div>
                 </div>
 
-                <div class="space-y-4">
-
-                    <!-- PODŚWIETLONE OGŁOSZENIE (NIEBIESKI NEON) -->
-                    <div class="neon-blue p-6 rounded-2xl bg-slate-900">
-                        <div class="flex justify-between items-center mb-4">
-                            <span class="bg-blue-500/20 text-blue-400 text-[9px] font-black uppercase px-2 py-1 rounded border border-blue-500/30 italic">
-                                SZUKAM STAŁEJ PRACY / SERWIS
-                            </span>
-                            <span class="text-slate-500 text-[9px] font-bold uppercase">SEP G1 do 1 kV</span>
-                        </div>
-                        
-                        <h3 class="text-lg font-black uppercase italic mb-1 text-white">
-                            Elektryk z uprawnieniami SEP do 1 kV (Eksploatacja) – Szukam pracy
-                        </h3>
-                        
-                        <p class="text-blue-400 text-[10px] font-bold uppercase mb-4">
-                            <i class="fa fa-map-marker-alt mr-1"></i> Warszawa i okolice | Prawo Jazdy Kat. B
-                        </p>
-                        
-                        <p class="text-slate-300 text-xs italic mb-4 leading-relaxed">
-                            Mam 36 lat, posiadam uprawnienia SEP G1 do 1 kV (eksploatacja) oraz kilkuletnie doświadczenie w branży elektrycznej. Szukam stałej pracy jako elektryk lub pomocnik elektryka na terenie Warszawy i okolic.
-                        </p>
-
-                        <p class="text-slate-400 text-xs italic mb-6 leading-relaxed">
-                             Szukam pracy bez ciężkiego dźwigania i dużych obciążeń fizycznych. Mogę wykonywać m.in. montaż, naprawy, podłączanie urządzeń, osprzętu elektrycznego oraz prace serwisowe. Jestem sumienny, dokładny i odpowiedzialny.
-                        </p>
-                        
-                        <div id="box-p3">
-                            <button onclick="unlockContact('p3', '786 259 909')" class="w-full bg-blue-600 hover:bg-blue-500 text-white py-4 rounded-xl font-black text-[10px] uppercase italic transition shadow-[0_0_15px_rgba(37,99,235,0.4)]">
-                                Pokaż numer telefonu 
-                            </button>
-                        </div>
-                    </div>
-                    
-<!-- SEKCJA TABLICA: SZUKAM PRACY / PODWYKONAWSTWA -->
-<div class="max-w-2xl mx-auto mb-10">
-    <div class="flex items-center gap-3 mb-4">
-        <span class="text-blue-400 text-xs font-black uppercase italic tracking-widest">
-            <i class="fa fa-user-check mr-1"></i> Szukam Pracy / Podwykonawstwa
-        </span>
-        <div class="h-[1px] bg-slate-800 flex-grow"></div>
-    
-
-        </div>
-    
-
-
-
+                <div class="neon-blue p-6 rounded-2xl bg-slate-900">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="bg-blue-500/20 text-blue-400 text-[9px] font-black uppercase px-2 py-1 rounded border border-blue-500/30 italic">
+                            SZUKAM STAŁEJ PRACY / SERWIS
+                        </span>
+                        <span class="text-slate-500 text-[9px] font-bold uppercase">SEP G1 do 1 kV</span>
                     </div>
 
+                    <h3 class="text-lg font-black uppercase italic mb-1 text-white">
+                        Elektryk z uprawnieniami SEP do 1 kV (Eksploatacja) – Szukam pracy
+                    </h3>
+
+                    <p class="text-blue-400 text-[10px] font-bold uppercase mb-4">
+                        <i class="fa fa-map-marker-alt mr-1"></i> Warszawa i okolice | Prawo Jazdy Kat. B
+                    </p>
+
+                    <p class="text-slate-300 text-xs italic mb-4 leading-relaxed">
+                        Mam 36 lat, posiadam uprawnienia SEP G1 do 1 kV (eksploatacja) oraz kilkuletnie doświadczenie w branży elektrycznej. Szukam stałej pracy jako elektryk lub pomocnik elektryka na terenie Warszawy i okolic.
+                    </p>
+
+                    <p class="text-slate-400 text-xs italic mb-6 leading-relaxed">
+                        Szukam pracy bez ciężkiego dźwigania i dużych obciążeń fizycznych. Mogę wykonywać m.in. montaż, naprawy, podłączanie urządzeń, osprzętu elektrycznego oraz prace serwisowe. Jestem sumienny, dokładny i odpowiedzialny.
+                    </p>
+
+                    <div id="box-p3">
+                        <button onclick="unlockContact('p3', '786 259 909')" class="w-full bg-blue-600 hover:bg-blue-500 text-white py-4 rounded-xl font-black text-[10px] uppercase italic transition shadow-[0_0_15px_rgba(37,99,235,0.4)]">
+                            Pokaż numer telefonu
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -241,7 +220,7 @@
                         </span>
                         <span class="text-slate-500 text-[9px] font-bold uppercase">Czytaj artykuł</span>
                     </div>
-                    
+
                     <div class="rounded-xl overflow-hidden border border-slate-800 mb-4 h-48 md:h-56">
                         <img src="https://raw.githubusercontent.com/arekkaczmarczyk90-pixel/zleceniaelektryczne.pl/ce70e257a8ef40417dc36fffde730c5cfd9a1dab/file_00000000e68c82109ed09bd3d9f3e990.png" alt="Sukces finansowy i wysokie zarobki elektryka" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     </div>
@@ -267,7 +246,7 @@
                     <div class="h-[1px] bg-slate-800 flex-grow"></div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-1 max-w-md mx-auto gap-6">
+                <div class="grid grid-cols-1 max-w-md mx-auto gap-6">
                     <div class="cursor-pointer neon-blue bg-slate-900 p-6 rounded-2xl text-center group relative overflow-hidden h-[200px] flex flex-col justify-center">
                         <div class="absolute top-2 right-2 bg-blue-500 text-white text-[7px] font-black px-1 rounded uppercase tracking-tighter shadow-sm z-10">Zaufany</div>
                         <div class="transition-all duration-500 group-hover:opacity-0 group-hover:scale-50">
@@ -289,6 +268,39 @@
                     </div>
                 </div>
             </section>
+        </section>
+
+        <!-- PODSTRONA: GRA AREK ELEKTRYK -->
+        <section id="game" class="hidden max-w-5xl mx-auto py-4">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                <button onclick="showPage('home')" class="inline-flex items-center gap-2 text-yellow-500 font-black text-xs uppercase italic hover:underline">
+                    <i class="fa fa-arrow-left"></i> Wróć do giełdy
+                </button>
+                <a href="arek_elektryk.html" target="_blank" rel="noopener noreferrer" class="bg-yellow-500 hover:bg-yellow-400 text-slate-900 px-4 py-2 rounded-xl font-black text-[10px] uppercase italic transition shadow-lg">
+                    <i class="fa fa-expand mr-1"></i> Otwórz na pełnym ekranie
+                </a>
+            </div>
+
+            <div class="bg-slate-900 border border-yellow-500/40 rounded-3xl overflow-hidden shadow-[0_0_30px_rgba(234,179,8,0.15)]">
+                <div class="px-6 py-4 border-b border-slate-800 flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black uppercase italic text-white">
+                            Arek — <span class="text-yellow-500">Elektryk w Akcji</span>
+                        </h2>
+                        <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
+                            Skacz nad bezpiecznikami, unikaj błyskawic i zbieraj śrubokręty oraz obcinaczki boczne!
+                        </p>
+                    </div>
+                </div>
+
+                <iframe
+                    id="game-iframe"
+                    data-src="arek_elektryk.html"
+                    class="w-full h-[540px] sm:h-[620px] border-0 bg-slate-950 block"
+                    allowfullscreen
+                    title="Arek — Elektryk w Akcji">
+                </iframe>
+            </div>
         </section>
 
         <!-- PODSTRONA: ARTYKUŁ -->
@@ -347,56 +359,46 @@
             </article>
         </section>
 
-        
-<!-- INFORMACJA O ZAWIESZENIU PUBLIKACJI OGŁOSZEŃ -->
-<section id="add" class="max-w-2xl mx-auto py-12 px-4">
-    <div class="relative overflow-hidden bg-slate-900 p-8 md:p-10 rounded-3xl border border-yellow-500/40 shadow-2xl text-center">
+        <!-- INFORMACJA O ZAWIESZENIU PUBLIKACJI OGŁOSZEŃ -->
+        <section id="add" class="hidden max-w-2xl mx-auto py-12 px-4">
+            <div class="relative overflow-hidden bg-slate-900 p-8 md:p-10 rounded-3xl border border-yellow-500/40 shadow-2xl text-center">
+                <div class="absolute -top-16 -right-16 w-40 h-40 bg-yellow-500/10 rounded-full blur-3xl"></div>
 
-        <!-- Dekoracyjny element -->
-        <div class="absolute -top-16 -right-16 w-40 h-40 bg-yellow-500/10 rounded-full blur-3xl"></div>
-
-        <div class="relative z-10">
-
-            <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center">
-                <i class="fa fa-pause-circle text-4xl text-yellow-500"></i>
-            </div>
-
-            <span class="inline-block px-4 py-2 mb-5 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 text-[10px] font-black uppercase tracking-widest">
-                Komunikat serwisu
-            </span>
-
-            <h3 class="text-2xl md:text-3xl font-black uppercase italic text-white mb-5">
-                Publikacja ogłoszeń
-                <span class="block text-yellow-500 mt-1">zawieszona</span>
-            </h3>
-
-            <div class="w-16 h-1 bg-yellow-500 mx-auto rounded-full mb-6"></div>
-
-            <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-5">
-                Informujemy, że przyjmowanie oraz publikowanie nowych ogłoszeń w serwisie zostało czasowo zawieszone.
-            </p>
-
-            <p class="text-white font-bold text-sm md:text-base mb-8">
-                Zawieszenie obowiązuje do odwołania.
-            </p>
-
-            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5">
-                <i class="fa fa-info-circle text-yellow-500 text-xl mb-3"></i>
-                <p class="text-slate-400 text-xs leading-relaxed">
-                    O ewentualnym wznowieniu możliwości dodawania ogłoszeń poinformujemy w serwisie.
-                    Prosimy o śledzenie aktualnych komunikatów.
-                </p>
-            </div>
-
-            <p class="text-[9px] text-slate-600 uppercase tracking-widest font-bold mt-7">
-                Dziękujemy za zrozumienie
-            </p>
-
-        </div>
-    </div>
-</section>
-
+                <div class="relative z-10">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center">
+                        <i class="fa fa-pause-circle text-4xl text-yellow-500"></i>
                     </div>
+
+                    <span class="inline-block px-4 py-2 mb-5 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 text-[10px] font-black uppercase tracking-widest">
+                        Komunikat serwisu
+                    </span>
+
+                    <h3 class="text-2xl md:text-3xl font-black uppercase italic text-white mb-5">
+                        Publikacja ogłoszeń
+                        <span class="block text-yellow-500 mt-1">zawieszona</span>
+                    </h3>
+
+                    <div class="w-16 h-1 bg-yellow-500 mx-auto rounded-full mb-6"></div>
+
+                    <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-5">
+                        Informujemy, że przyjmowanie oraz publikowanie nowych ogłoszeń w serwisie zostało czasowo zawieszone.
+                    </p>
+
+                    <p class="text-white font-bold text-sm md:text-base mb-8">
+                        Zawieszenie obowiązuje do odwołania.
+                    </p>
+
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5">
+                        <i class="fa fa-info-circle text-yellow-500 text-xl mb-3"></i>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            O ewentualnym wznowieniu możliwości dodawania ogłoszeń poinformujemy w serwisie.
+                            Prosimy o śledzenie aktualnych komunikatów.
+                        </p>
+                    </div>
+
+                    <p class="text-[9px] text-slate-600 uppercase tracking-widest font-bold mt-7">
+                        Dziękujemy za zrozumienie
+                    </p>
                 </div>
             </div>
         </section>
@@ -451,7 +453,6 @@
         <!-- REGULAMIN -->
         <section id="legal" class="hidden max-w-4xl mx-auto italic">
             <div class="bg-slate-900 p-8 rounded-3xl border border-slate-800 text-[10px] uppercase font-bold text-slate-400 leading-relaxed text-justify shadow-2xl">
-                
                 <div class="text-center mb-8">
                     <h2 class="text-xl font-black text-yellow-500 uppercase italic">Zasady Serwisu i Polityka Prywatności</h2>
                     <p class="text-[8px] text-slate-600 mt-2 tracking-widest">AKTUALIZACJA DOKUMENTU: ZGODNIE Z NORMAMI RODO I DSA</p>
@@ -521,6 +522,48 @@
         </section>
     </main>
 
+    <!-- NOWOCZESNA SEKCJA WSPARCIA (POMAGAM.PL) -->
+    <section class="container mx-auto px-4 pb-12 max-w-2xl italic">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950/40 border border-yellow-500/40 p-6 sm:p-8 shadow-[0_0_30px_rgba(234,179,8,0.12)]">
+            <div class="absolute -right-10 -top-10 w-36 h-36 bg-yellow-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-6 relative z-10">
+                <div class="w-16 h-16 rounded-2xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(234,179,8,0.2)]">
+                    <i class="fa fa-bolt text-3xl text-yellow-500 animate-pulse"></i>
+                </div>
+
+                <div class="text-center sm:text-left flex-1">
+                    <div class="inline-flex items-center gap-2 bg-yellow-500/10 border border-yellow-500/30 px-2.5 py-0.5 rounded-full mb-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-500 animate-ping"></span>
+                        <span class="text-[9px] font-black uppercase text-yellow-500 tracking-wider">Darmowa Giełda • Zero Prowizji</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-black uppercase text-white tracking-tight mb-2">
+                        Podoba Ci się ta strona? Dorzuć cegiełkę!
+                    </h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Portal jest tworzony prywatnie i pozostaje w 100% darmowy dla fachowców oraz klientów. Jeśli znalazłeś tu zlecenie lub kontakt, możesz wesprzeć dowolną kwotą utrzymanie serwera i rozwój strony.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
+                <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-[9px] font-black uppercase text-slate-400">
+                    <span class="bg-slate-950/80 border border-slate-800 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                        <i class="fa fa-server text-yellow-500"></i> Hosting & Domena
+                    </span>
+                    <span class="bg-slate-950/80 border border-slate-800 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                        <i class="fa fa-tools text-blue-400"></i> Rozwój Giełdy
+                    </span>
+                </div>
+
+                <a href="https://pomagam.pl/7n4cwe" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center bg-yellow-500 hover:bg-yellow-400 text-slate-950 px-7 py-3.5 rounded-xl font-black uppercase text-xs transition shadow-[0_0_20px_rgba(234,179,8,0.3)] hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 shrink-0">
+                    <i class="fa fa-heart text-red-600"></i>
+                    <span>Wesprzyj na Pomagam.pl</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <footer class="bg-slate-900 border-t border-slate-800 py-10">
         <div class="container mx-auto px-4 text-center italic">
             <p class="text-yellow-500 font-black uppercase italic tracking-widest">Zlecenia Elektryczne</p>
@@ -528,6 +571,7 @@
                 <button onclick="showPage('legal')" class="hover:text-white transition underline">Regulamin</button>
                 <button onclick="showPage('legal')" class="hover:text-white transition underline">Polityka Prywatności</button>
                 <button onclick="showPage('prices')" class="hover:text-white transition underline">Cennik</button>
+                <button onclick="showPage('game')" class="text-yellow-400 hover:text-white transition underline">Gra</button>
                 <button onclick="showPage('contact')" class="hover:text-white transition underline">Kontakt</button>
             </div>
             <p class="mt-8 text-[12px] text-slate-700 uppercase">Bezpłatna Giełda Zleceń Elektrycznych</p>
@@ -540,8 +584,8 @@
             <div class="space-y-1">
                 <p class="text-[11px] text-white uppercase font-black italic">Informacja o prywatności</p>
                 <p class="text-[9px] text-slate-400 uppercase font-bold leading-relaxed text-justify md:text-left max-w-3xl">
-                    Używamy niezbędnych plików cookies, aby giełda działała poprawnie. 
-                    <span class="text-slate-300">Nie śledzimy Cię w celach reklamowych.</span> 
+                    Używamy niezbędnych plików cookies, aby giełda działała poprawnie.
+                    <span class="text-slate-300">Nie śledzimy Cię w celach reklamowych.</span>
                     Korzystając ze strony, akceptujesz nasze <button onclick="showPage('legal')" class="text-yellow-500 underline hover:text-yellow-400">zasady serwisu</button>.
                 </p>
             </div>
@@ -554,52 +598,36 @@
     <!-- SKRYPTY JAVASCRIPT -->
     <script>
         function showPage(id) {
-            const pages = ['home', 'add', 'prices', 'contact', 'legal', 'article-news'];
+            const pages = ['home', 'add', 'prices', 'contact', 'legal', 'article-news', 'game'];
             pages.forEach(p => {
                 const el = document.getElementById(p);
-                if(el) el.classList.add('hidden');
+                if (el) el.classList.add('hidden');
             });
-            
+
             const target = document.getElementById(id);
-            if(target) target.classList.remove('hidden');
-            
+            if (target) target.classList.remove('hidden');
+
+            if (id === 'game') {
+                const iframe = document.getElementById('game-iframe');
+                if (iframe && !iframe.src && iframe.dataset.src) {
+                    iframe.src = iframe.dataset.src;
+                }
+            }
+
             const mapSec = document.getElementById('map-section');
-            if(mapSec) {
-                if(id === 'home') {
+            if (mapSec) {
+                if (id === 'home') {
                     mapSec.classList.remove('hidden');
                 } else {
                     mapSec.classList.add('hidden');
                 }
             }
-            window.scrollTo(0,0);
-        }
-
-        function sendFuchaEmail() {
-            const type = document.getElementById('f-type').value;
-            const city = document.getElementById('f-city').value;
-            const desc = document.getElementById('f-desc').value;
-            const tel = document.getElementById('f-tel').value;
-            const accepted = document.getElementById('f-reg').checked;
-
-            if (!city || !desc || !tel) {
-                alert("Wypełnij wszystkie pola ogłoszenia!");
-                return;
-            }
-
-            if (!accepted) {
-                alert("Musisz zaakceptować regulamin, aby wysłać ogłoszenie!");
-                return;
-            }
-
-            const subject = `[${type}] MIASTO: ${city}`;
-            const body = `KATEGORIA: ${type}\nMIASTO: ${city}\nOPIS: ${desc}\nTEL: ${tel}\n\n(Zaakceptowano regulamin serwisu)`;
-            
-            window.location.href = `mailto:twojelektryk@hotmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.scrollTo(0, 0);
         }
 
         function unlockContact(id, phone) {
             const box = document.getElementById('box-' + id);
-            if(box) {
+            if (box) {
                 box.innerHTML = `
                     <div class="border-t border-slate-800 pt-4 animate-fade-in">
                         <a href="tel:+48${phone.replace(/\s/g, '')}" class="block w-full bg-blue-600 hover:bg-blue-500 text-white text-center py-4 rounded-xl font-black text-xl italic transition shadow-[0_0_20px_rgba(37,99,235,0.4)]">
@@ -613,64 +641,17 @@
         function checkCookies() {
             if (!localStorage.getItem('cookiesAccepted_v1')) {
                 const cb = document.getElementById('cookie-bar');
-                if(cb) cb.classList.remove('hidden');
+                if (cb) cb.classList.remove('hidden');
             }
         }
 
         function acceptCookies() {
             localStorage.setItem('cookiesAccepted_v1', 'true');
             const cb = document.getElementById('cookie-bar');
-            if(cb) cb.classList.add('hidden');
+            if (cb) cb.classList.add('hidden');
         }
 
         window.addEventListener('DOMContentLoaded', checkCookies);
     </script>
-    <!-- NOWOCZESNA SEKCJA WSPARCIA (POMAGAM.PL) -->
-<section class="container mx-auto px-4 pb-12 max-w-2xl italic">
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950/40 border border-yellow-500/40 p-6 sm:p-8 shadow-[0_0_30px_rgba(234,179,8,0.12)]">
-        
-        <!-- Dekoracyjny błysk w tle -->
-        <div class="absolute -right-10 -top-10 w-36 h-36 bg-yellow-500/10 rounded-full blur-2xl pointer-events-none"></div>
-
-        <div class="flex flex-col sm:flex-row items-center gap-6 relative z-10">
-            <!-- Ikona -->
-            <div class="w-16 h-16 rounded-2xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(234,179,8,0.2)]">
-                <i class="fa fa-bolt text-3xl text-yellow-500 animate-pulse"></i>
-            </div>
-
-            <!-- Treść -->
-            <div class="text-center sm:text-left flex-1">
-                <div class="inline-flex items-center gap-2 bg-yellow-500/10 border border-yellow-500/30 px-2.5 py-0.5 rounded-full mb-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-yellow-500 animate-ping"></span>
-                    <span class="text-[9px] font-black uppercase text-yellow-500 tracking-wider">Darmowa Giełda • Zero Prowizji</span>
-                </div>
-                <h3 class="text-lg sm:text-xl font-black uppercase text-white tracking-tight mb-2">
-                    Podoba Ci się ta strona? Dorzuć cegiełkę!
-                </h3>
-                <p class="text-slate-400 text-xs leading-relaxed">
-                    Portal jest tworzony prywatnie i pozostaje w 100% darmowy dla fachowców oraz klientów. Jeśli znalazłeś tu zlecenie lub kontakt, możesz wesprzeć dowolną kwotą utrzymanie serwera i rozwój strony.
-                </p>
-            </div>
-        </div>
-
-        <!-- Pasek korzyści + Przycisk główny -->
-        <div class="mt-6 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
-            <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-[9px] font-black uppercase text-slate-400">
-                <span class="bg-slate-950/80 border border-slate-800 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
-                    <i class="fa fa-server text-yellow-500"></i> Hosting & Domena
-                </span>
-                <span class="bg-slate-950/80 border border-slate-800 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
-                    <i class="fa fa-tools text-blue-400"></i> Rozwój Giełdy
-                </span>
-            </div>
-
-            <a href="https://pomagam.pl/7n4cwe" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center bg-yellow-500 hover:bg-yellow-400 text-slate-950 px-7 py-3.5 rounded-xl font-black uppercase text-xs transition shadow-[0_0_20px_rgba(234,179,8,0.3)] hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 shrink-0">
-                <i class="fa fa-heart text-red-600"></i>
-                <span>Wesprzyj na Pomagam.pl</span>
-            </a>
-        </div>
-    </div>
-</section>
-    
 </body>
 </html>
