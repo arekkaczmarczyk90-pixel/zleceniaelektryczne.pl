@@ -63,7 +63,7 @@
 
     <!-- Baner Oferomatu -->
     <div class="fixed top-1 left-2 z-[60]">
-        <a href="https://oferomat.pl" target="_blank" class="oferomat-mini-box">
+        <a href="https://oferomat.pl" target="_blank" rel="noopener noreferrer" class="oferomat-mini-box">
             <div class="o-logo">O<span>.</span></div>
             <div class="o-details">
                 <span class="o-title">Oferomat.pl</span>
@@ -103,8 +103,17 @@
         </div>
     </header>
 
-    <section id="map-section" class="w-full h-[200px] border-b border-slate-800 relative bg-slate-900">
-        <iframe class="w-full h-full map-container opacity-30" src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d2500000!2d19.1451!3d52.0689!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spl!2spl!4v1700000000000" frameborder="0" loading="lazy"></iframe>
+    <!-- MAPA (Ładowana dopiero po zgodzie użytkownika) -->
+    <section id="map-section" class="w-full h-[200px] border-b border-slate-800 relative bg-slate-900 flex items-center justify-center overflow-hidden">
+        <div id="map-consent-placeholder" class="relative z-10 text-center px-4">
+            <p class="text-[10px] font-bold uppercase text-slate-400 tracking-wider mb-3">
+                <i class="fa fa-map-marked-alt text-yellow-500 mr-1"></i> Mapa Polski (Google Maps) jest zablokowana do czasu wyrażenia zgody
+            </p>
+            <button onclick="loadGoogleMap()" class="bg-slate-800 hover:bg-yellow-500 hover:text-slate-900 text-white border border-slate-700 hover:border-yellow-500 px-5 py-2.5 rounded-xl font-black text-[10px] uppercase italic transition shadow-lg">
+                Załaduj mapę Google Maps
+            </button>
+        </div>
+        <iframe id="gmaps-iframe" class="w-full h-full map-container opacity-30 hidden" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d2500000!2d19.1451!3d52.0689!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spl!2spl!4v1700000000000" frameborder="0" loading="lazy" title="Mapa Polski"></iframe>
         <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a] to-transparent pointer-events-none"></div>
     </section>
 
@@ -450,68 +459,310 @@
             </p>
         </section>
 
-        <!-- REGULAMIN -->
+        <!-- REGULAMIN I POLITYKA PRYWATNOŚCI -->
         <section id="legal" class="hidden max-w-4xl mx-auto italic">
             <div class="bg-slate-900 p-8 rounded-3xl border border-slate-800 text-[10px] uppercase font-bold text-slate-400 leading-relaxed text-justify shadow-2xl">
-                <div class="text-center mb-8">
-                    <h2 class="text-xl font-black text-yellow-500 uppercase italic">Zasady Serwisu i Polityka Prywatności</h2>
-                    <p class="text-[8px] text-slate-600 mt-2 tracking-widest">AKTUALIZACJA DOKUMENTU: ZGODNIE Z NORMAMI RODO I DSA</p>
+                <div class="text-center mb-8 border-b border-slate-800 pb-6">
+                    <h2 class="text-xl font-black text-yellow-500 uppercase italic">Regulamin serwisu ZleceniaElektryczne.pl</h2>
+                    <p class="text-[9px] text-slate-300 mt-3 tracking-wide">
+                        Adres serwisu: <a href="https://zleceniaelektryczne.pl" target="_blank" rel="noopener noreferrer" class="text-yellow-500 underline">https://zleceniaelektryczne.pl</a> &nbsp;|&nbsp; Data obowiązywania: <span class="text-white">27.12.2026</span>
+                    </p>
                 </div>
 
                 <div class="space-y-6">
                     <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">1. STATUS SERWISU I ADMINISTRATORA</h3>
+                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 1. Postanowienia ogólne</h3>
                         <ul class="list-disc pl-4 space-y-1">
-                            <li>ZleceniaElektryczne.pl (dalej: „Serwis”) jest darmową platformą informacyjno-ogłoszeniową.</li>
-                            <li><strong>Administrator Serwisu:</strong> Arkadiusz Kaczmarczyk (osoba fizyczna nieprowadząca działalności gospodarczej), kontakt e-mail: <a href="mailto:twojelektryk@hotmail.com" class="text-yellow-500 underline">twojelektryk@hotmail.com</a>.</li>
-                            <li>Serwis umożliwia bezpłatną publikację ogłoszeń i nie pobiera żadnych opłat od użytkowników.</li>
+                            <li>Niniejszy regulamin określa zasady korzystania z serwisu internetowego ZleceniaElektryczne.pl, dostępnego pod adresem https://zleceniaelektryczne.pl.</li>
+                            <li>Serwis jest prywatną, niekomercyjną inicjatywą hobbystyczną prowadzoną przez osobę fizyczną – Arkadiusza Kaczmarczyka.</li>
+                            <li>Serwis nie jest prowadzony w ramach działalności gospodarczej, nie stanowi agencji zatrudnienia ani pośrednictwa pracy.</li>
+                            <li>Korzystanie z serwisu jest bezpłatne. Operator nie pobiera opłat za publikowanie ogłoszeń, przeglądanie ofert ani kontakt pomiędzy użytkownikami.</li>
+                            <li>Serwis służy wyłącznie do zamieszczania i przeglądania krótkich ogłoszeń dotyczących zleceń, pracy oraz usług związanych z branżą elektryczną.</li>
                         </ul>
                     </div>
 
                     <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">2. ZASADY ZGŁASZANIA I PUBLIKACJI OGŁOSZEŃ</h3>
+                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 2. Definicje</h3>
                         <ul class="list-disc pl-4 space-y-1">
-                            <li>Dodawanie ogłoszeń w Serwisie (zarówno zleceń, jak i ofert poszukiwania pracy) odbywa się bezpłatnie poprzez formularz kontaktowy lub wysłanie wiadomości e-mail na adres <span class="text-white">twojelektryk@hotmail.com</span>.</li>
-                            <li><strong>Brak obsługi załączników i CV:</strong> Serwis publikuje wyłącznie treść tekstową (Kategoria, Miasto, Opis, Numer telefonu kontaktowego). Załączniki graficzne oraz pliki dokumentów są automatycznie usuwane.</li>
-                            <li><strong>Przetwarzanie danych:</strong> Dodając ogłoszenie, użytkownik wyraża zgodę na opublikowanie podanego numeru telefonu oraz treści zgłoszenia.</li>
-                            <li>Administrator zastrzega sobie prawo do weryfikacji treści przed publikacją oraz do usunięcia ogłoszenia bez podania przyczyny.</li>
-                            <li>Użytkownik może w każdej chwili zażądać usunięcia swojego ogłoszenia, wysyłając wiadomość e-mail na adres Administratora.</li>
+                            <li>Serwis – strona internetowa ZleceniaElektryczne.pl.</li>
+                            <li>Operator – Arkadiusz Kaczmarczyk, osoba fizyczna prowadząca serwis (będący jednocześnie Administratorem danych osobowych w rozumieniu RODO).</li>
+                            <li>Użytkownik – każda osoba odwiedzająca serwis.</li>
+                            <li>Ogłoszeniodawca – osoba zamieszczająca ogłoszenie.</li>
+                            <li>Ogłoszenie – bezpłatna informacja dotycząca zlecenia, pracy lub usługi w branży elektrycznej.</li>
                         </ul>
                     </div>
 
                     <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">3. ODPOWIEDZIALNOŚĆ I BEZPIECZEŃSTWO</h3>
+                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 3. Zasady publikowania ogłoszeń</h3>
                         <ul class="list-disc pl-4 space-y-1">
-                            <li>Administrator nie weryfikuje tożsamości, uprawnień SEP ani kwalifikacji wykonawców i zleceniodawców.</li>
-                            <li><strong>Brak statusu agencji pracy:</strong> Serwis nie jest agencją pośrednictwa pracy ani agencją zatrudnienia i nie bierze udziału w rekrutacji ani zawieraniu umów.</li>
-                            <li>Administrator nie jest stroną umów zawieranych między Użytkownikami i nie ponosi odpowiedzialności za jakość, terminowość ani bezpieczeństwo wykonywanych prac.</li>
+                            <li>Ogłoszenia można przesyłać za pośrednictwem formularza kontaktowego lub poczty elektronicznej (gdy publikacja jest aktywna).</li>
+                            <li>
+                                Ogłoszenie powinno zawierać:
+                                <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-300">
+                                    <li>kategorię lub rodzaj zlecenia,</li>
+                                    <li>miejscowość lub lokalizację,</li>
+                                    <li>opis zlecenia,</li>
+                                    <li>numer telefonu kontaktowego (wraz ze zgodą na jego publiczne udostępnienie).</li>
+                                </ul>
+                            </li>
+                            <li>Ogłoszenia mogą dotyczyć w szczególności prac instalacyjnych, montażowych, konserwacyjnych i innych usług związanych z elektryką.</li>
+                            <li>Ogłoszenia powinny być zgodne z prawem, prawdziwe i nie mogą wprowadzać innych użytkowników w błąd.</li>
+                            <li>Zabronione jest zamieszczanie treści bezprawnych, obraźliwych, oszukańczych, reklamujących nielegalne usługi lub naruszających prawa innych osób.</li>
+                            <li>Serwis nie przewiduje publikowania załączników, takich jak CV, zdjęcia, dokumenty czy pliki. Jeżeli formularz technicznie dopuszcza przesłanie załącznika, nie jest on przeznaczony do publikacji i podlega usunięciu zgodnie z przyjętymi zasadami obsługi formularza.</li>
                         </ul>
                     </div>
 
                     <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">4. ZGŁASZANIE NIELEGALNYCH TREŚCI (DSA)</h3>
+                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 4. Publikacja i usuwanie ogłoszeń</h3>
                         <ul class="list-disc pl-4 space-y-1">
-                            <li>Zgodnie z Aktem o Usługach Cyfrowych (DSA), każda osoba może zgłaszać treści nielegalne lub naruszające regulamin na adres: <span class="text-white">twojelektryk@hotmail.com</span>.</li>
-                            <li>Zgłoszenie powinno zawierać opisaną przyczynę oraz wskazanie treści. Administrator niezwłocznie rozpatrzy zgłoszenie.</li>
+                            <li>Operator może sprawdzić treść ogłoszenia przed jego publikacją.</li>
+                            <li>Operator zastrzega sobie prawo do odmowy publikacji ogłoszenia, które narusza regulamin lub przepisy prawa.</li>
+                            <li>Ogłoszenia publikowane są maksymalnie przez 30 dni.</li>
+                            <li>Po upływie tego okresu ogłoszenie może zostać usunięte bez konieczności informowania ogłoszeniodawcy.</li>
+                            <li>Operator może usunąć ogłoszenie wcześniej, jeżeli jest nieaktualne, nieprawdziwe, niezgodne z prawem albo narusza regulamin.</li>
+                            <li>Użytkownik może zgłosić prośbę o wcześniejsze usunięcie swojego ogłoszenia, kontaktując się z Operatorem.</li>
                         </ul>
                     </div>
 
                     <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">5. POLITYKA PRYWATNOŚCI I RODO</h3>
+                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 5. Odpowiedzialność za ogłoszenia</h3>
                         <ul class="list-disc pl-4 space-y-1">
-                            <li><strong>Administrator Danych:</strong> Serwis ZleceniaElektryczne.pl (kontakt: twojelektryk@hotmail.com).</li>
-                            <li><strong>Zakres danych:</strong> W przypadku zgłoszeń przetwarzane są: adres e-mail nadawcy, treść wiadomości, miasto oraz podany numer telefonu.</li>
-                            <li><strong>Cel i podstawa prawna:</strong> Art. 6 ust. 1 lit. b RODO – publikacja ogłoszenia na wniosek Użytkownika.</li>
-                            <li><strong>Okres przechowywania:</strong> Treść ogłoszenia widnieje w Serwisie przez okres do 30 dni lub do momentu zgłoszenia żądania usunięcia.</li>
-                            <li><strong>Prawa Użytkownika:</strong> Każdemu Użytkownikowi przysługuje prawo dostępu do swoich danych, ich sprostowania, usunięcia oraz ograniczenia przetwarzania.</li>
+                            <li>Za treść ogłoszenia odpowiada osoba, która je przesłała.</li>
+                            <li>Operator nie weryfikuje tożsamości ogłoszeniodawców ani prawdziwości wszystkich informacji zawartych w ogłoszeniach.</li>
+                            <li>Operator nie sprawdza uprawnień SEP, kwalifikacji zawodowych, doświadczenia, ubezpieczenia ani innych dokumentów osób publikujących lub odpowiadających na ogłoszenia.</li>
+                            <li>Użytkownicy powinni samodzielnie sprawdzić wiarygodność kontrahenta, jego kwalifikacje, uprawnienia i warunki współpracy przed rozpoczęciem jakichkolwiek prac.</li>
+                            <li>Serwis nie jest stroną umów zawieranych pomiędzy użytkownikami.</li>
+                            <li>Wszelkie ustalenia, rozliczenia i ewentualne spory wynikające ze współpracy odbywają się bez udziału Operatora.</li>
+                            <li>Operator nie gwarantuje zawarcia umowy, otrzymania zlecenia ani znalezienia wykonawcy.</li>
                         </ul>
                     </div>
 
                     <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">6. PLIKI COOKIES</h3>
+                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 6. Bezpieczeństwo i odpowiedzialność użytkowników</h3>
                         <ul class="list-disc pl-4 space-y-1">
-                            <li>Serwis stosuje wyłącznie techniczne i niezbędne pliki cookies służące do prawidłowego wyświetlania strony.</li>
+                            <li>Użytkownicy zobowiązani są do przestrzegania przepisów prawa, w szczególności przepisów dotyczących wykonywania prac elektrycznych.</li>
+                            <li>Prace wymagające odpowiednich kwalifikacji powinny być wykonywane wyłącznie przez osoby posiadające wymagane prawem uprawnienia.</li>
+                            <li>Ogłoszenie opublikowane w serwisie nie stanowi potwierdzenia kwalifikacji ani uprawnień ogłoszeniodawcy.</li>
+                            <li>Użytkownicy podejmują współpracę na własną odpowiedzialność, po samodzielnym ustaleniu warunków i sprawdzeniu drugiej strony.</li>
                         </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 7. Zgłaszanie nielegalnych treści</h3>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li>Każdy użytkownik może zgłosić Operatorowi ogłoszenie, które jego zdaniem narusza prawo lub regulamin.</li>
+                            <li>Zgłoszenie można przesłać na adres: <a href="mailto:twojelektryk@hotmail.com" class="text-yellow-500 underline">twojelektryk@hotmail.com</a>.</li>
+                            <li>W zgłoszeniu należy wskazać ogłoszenie, opisać przyczynę zgłoszenia i – w miarę możliwości – podać informacje pozwalające zweryfikować problem.</li>
+                            <li>Operator rozpatruje zgłoszenia i podejmuje odpowiednie działania w zakresie wynikającym z obowiązujących przepisów prawa, w tym przepisów dotyczących usług cyfrowych (DSA), jeżeli mają zastosowanie do serwisu.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 8. Dostępność serwisu</h3>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li>Operator dokłada starań, aby serwis działał prawidłowo i był dostępny dla użytkowników.</li>
+                            <li>Operator nie gwarantuje nieprzerwanej dostępności strony.</li>
+                            <li>Serwis może być czasowo niedostępny z przyczyn technicznych, konserwacyjnych lub niezależnych od Operatora.</li>
+                            <li>Serwis korzysta z infrastruktury hostingowej GitHub Pages. Domena internetowa jest utrzymywana za pośrednictwem nazwa.pl.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 9. Reklamacje i kontakt</h3>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li>Uwagi dotyczące działania serwisu, publikacji ogłoszeń lub naruszeń regulaminu można przesyłać na adres: <a href="mailto:twojelektryk@hotmail.com" class="text-yellow-500 underline">twojelektryk@hotmail.com</a>.</li>
+                            <li>Zgłoszenie powinno zawierać opis problemu oraz dane umożliwiające udzielenie odpowiedzi.</li>
+                            <li>Operator rozpatruje zgłoszenia w rozsądnym terminie, uwzględniając charakter sprawy.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 10. Niekomercyjny charakter serwisu</h3>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li>Serwis ma charakter prywatny, bezpłatny i hobbystyczny.</li>
+                            <li>Operator nie pobiera prowizji od zawieranych umów ani wynagrodzenia za publikowanie ogłoszeń.</li>
+                            <li>Operator nie uczestniczy w negocjacjach, ustalaniu wynagrodzenia ani realizacji zleceń pomiędzy użytkownikami.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 11. Postanowienia końcowe</h3>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li>Korzystanie z serwisu oznacza zapoznanie się z regulaminem.</li>
+                            <li>Operator zastrzega sobie możliwość wprowadzania zmian w regulaminie, w szczególności w przypadku zmian prawnych lub technicznych dotyczących serwisu.</li>
+                            <li>Aktualna wersja regulaminu jest dostępna na stronie internetowej.</li>
+                            <li>W sprawach nieuregulowanych regulaminem zastosowanie mają przepisy prawa polskiego.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-slate-950/80 border border-slate-800 rounded-2xl text-slate-300 space-y-1">
+                        <p class="text-yellow-500 font-black">Operator serwisu:</p>
+                        <p>Arkadiusz Kaczmarczyk</p>
+                        <p>E-mail: <a href="mailto:twojelektryk@hotmail.com" class="text-yellow-500 underline">twojelektryk@hotmail.com</a></p>
+                        <p>Serwis: <a href="https://zleceniaelektryczne.pl" target="_blank" rel="noopener noreferrer" class="text-yellow-500 underline">https://zleceniaelektryczne.pl</a></p>
+                    </div>
+                </div>
+
+                <!-- POLITYKA PRYWATNOŚCI I PLIKÓW COOKIES -->
+                <div class="mt-12 pt-10 border-t border-slate-800">
+                    <div class="text-center mb-8">
+                        <h2 class="text-xl font-black text-yellow-500 uppercase italic">Polityka prywatności i plików cookies</h2>
+                        <p class="text-[9px] text-slate-300 mt-2 tracking-wide">
+                            Serwis ZleceniaElektryczne.pl &nbsp;|&nbsp; Adres: <a href="https://zleceniaelektryczne.pl" target="_blank" rel="noopener noreferrer" class="text-yellow-500 underline">https://zleceniaelektryczne.pl</a> &nbsp;|&nbsp; Data obowiązywania: <span class="text-white">27.12.2026</span>
+                        </p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 1. Administrator danych osobowych</h3>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>Administratorem danych osobowych użytkowników serwisu ZleceniaElektryczne.pl jest Arkadiusz Kaczmarczyk, osoba fizyczna prowadząca prywatny, niekomercyjny serwis internetowy (Operator serwisu).</li>
+                                <li>Kontakt z Administratorem jest możliwy pod adresem e-mail: <a href="mailto:twojelektryk@hotmail.com" class="text-yellow-500 underline">twojelektryk@hotmail.com</a>.</li>
+                                <li>Serwis ma charakter hobbystyczny i jest udostępniany bezpłatnie.</li>
+                                <li>Administrator przetwarza dane osobowe zgodnie z obowiązującymi przepisami, w szczególności z RODO.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 2. Zakres przetwarzanych danych</h3>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>
+                                    W zależności od sposobu korzystania z serwisu mogą być przetwarzane następujące dane:
+                                    <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-300">
+                                        <li>dane przekazane przez użytkownika w wiadomości e-mail lub formularzu kontaktowym, np. adres e-mail, numer telefonu i treść wiadomości;</li>
+                                        <li>dane zawarte w ogłoszeniu, w szczególności miejscowość, opis zlecenia i numer telefonu kontaktowego;</li>
+                                        <li>dane techniczne związane z korzystaniem ze strony, np. adres IP, informacje o przeglądarce i urządzeniu – w zakresie, w jakim są zbierane przez wykorzystywane usługi techniczne (hosting).</li>
+                                    </ul>
+                                </li>
+                                <li>Administrator nie wymaga przesyłania CV, dokumentów tożsamości ani dokumentów potwierdzających kwalifikacje.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 3. Cele i podstawy prawne przetwarzania danych</h3>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>
+                                    Dane osobowe mogą być przetwarzane w następujących celach:
+                                    <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-300">
+                                        <li>Publiczne udostępnienie numeru telefonu i treści ogłoszenia – na podstawie dobrowolnej, świadomej zgody ogłoszeniodawcy (art. 6 ust. 1 lit. a RODO).</li>
+                                        <li>Obsługa wiadomości i zapytań – w celu udzielenia odpowiedzi na kontakt użytkownika, na podstawie prawnie uzasadnionego interesu Administratora polegającego na prowadzeniu korespondencji (art. 6 ust. 1 lit. f RODO).</li>
+                                        <li>Utrzymanie bezpieczeństwa i prawidłowego działania strony – na podstawie art. 6 ust. 1 lit. f RODO.</li>
+                                        <li>Ustalenie, dochodzenie lub obrona przed roszczeniami – na podstawie art. 6 ust. 1 lit. f RODO.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 4. Publikowanie ogłoszeń i zgoda na numer telefonu</h3>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>Ogłoszenia mogą zawierać numer telefonu kontaktowego podany dobrowolnie przez ogłoszeniodawcę.</li>
+                                <li>Przesłanie zgłoszenia zawierającego numer telefonu oznacza potwierdzenie przez ogłoszeniodawcę, że jest uprawniony do posługiwania się tym numerem oraz wyraża zgodę (art. 6 ust. 1 lit. a RODO) na jego publiczne udostępnienie w treści ogłoszenia w serwisie.</li>
+                                <li>Zgoda może zostać cofnięta w dowolnym momencie poprzez zgłoszenie żądania usunięcia ogłoszenia na adres <a href="mailto:twojelektryk@hotmail.com" class="text-yellow-500 underline">twojelektryk@hotmail.com</a> (bez wpływu na zgodność z prawem przetwarzania przed jej cofnięciem).</li>
+                                <li>Numer telefonu opublikowany w ogłoszeniu jest widoczny dla wszystkich odwiedzających serwis.</li>
+                                <li>Ogłoszenia są publikowane maksymalnie przez 30 dni, po czym mogą zostać usunięte.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 5. Okres przechowywania danych</h3>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>Dane zawarte w opublikowanych ogłoszeniach są przechowywane przez okres publikacji, nie dłużej niż 30 dni, chyba że zachodzi uzasadniona potrzeba ich wcześniejszego usunięcia (np. cofnięcie zgody) lub dalszego przechowywania.</li>
+                                <li>Korespondencja e-mail i dane z formularzy są przechowywane przez okres niezbędny do obsługi sprawy, a następnie przez czas uzasadniony charakterem sprawy i ewentualnymi roszczeniami.</li>
+                                <li>Dane techniczne i logi mogą być przechowywane przez okres wynikający z zasad działania dostawców usług technicznych.</li>
+                                <li>Po upływie odpowiednich okresów dane są usuwane lub anonimizowane, o ile nie istnieje podstawa prawna do ich dalszego przechowywania.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 6. Odbiorcy danych i dostawcy usług</h3>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>
+                                    W celu utrzymania i obsługi serwisu Administrator może korzystać z usług następujących podmiotów:
+                                    <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-300">
+                                        <li>GitHub Pages – dostawca infrastruktury hostingowej, na której udostępniana jest strona internetowa. W związku z korzystaniem ze strony mogą być przetwarzane dane techniczne użytkowników.</li>
+                                        <li>nazwa.pl sp. z o.o. – dostawca usług związanych z rejestracją i utrzymywaniem domeny internetowej zleceniaelektryczne.pl. Dane abonenta domeny mogą być przetwarzane w celu obsługi rejestracji i utrzymania domeny oraz przekazywane do właściwego rejestru domen, w szczególności do NASK w przypadku domeny .pl.</li>
+                                        <li>Google Maps – osadzona mapa ładowana wyłącznie na wyraźne żądanie użytkownika (po kliknięciu przycisku „Załaduj mapę Google Maps”).</li>
+                                        <li>Dostawcy poczty elektronicznej – w zakresie, w jakim są wykorzystywani do odbierania i obsługi wiadomości użytkowników.</li>
+                                    </ul>
+                                </li>
+                                <li>Administrator nie sprzedaje danych osobowych użytkowników i nie udostępnia ich w celach marketingowych podmiotom trzecim.</li>
+                                <li>Szczegółowe informacje o przetwarzaniu danych przez nazwa.pl znajdują się na stronie: <a href="https://www.nazwa.pl/rodo/" target="_blank" rel="noopener noreferrer" class="text-yellow-500 underline">https://www.nazwa.pl/rodo/</a>.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 7. Przekazywanie danych poza Europejski Obszar Gospodarczy</h3>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>Niektórzy dostawcy usług technicznych (np. GitHub oraz Google – wyłącznie po ręcznym załadowaniu mapy) mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym.</li>
+                                <li>W przypadku przekazywania danych poza EOG odbywa się ono zgodnie z wymogami RODO, w szczególności z zastosowaniem odpowiedniego mechanizmu prawnego, jeżeli jest wymagany.</li>
+                                <li>Szczegółowe informacje dotyczące przetwarzania danych przez GitHub i Google są dostępne w politykach prywatności tych dostawców.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 8. Prawa użytkowników</h3>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>
+                                    Użytkownikowi przysługują – w zakresie wynikającym z RODO – następujące prawa:
+                                    <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-300">
+                                        <li>prawo dostępu do danych;</li>
+                                        <li>prawo do uzyskania kopii danych;</li>
+                                        <li>prawo do sprostowania danych;</li>
+                                        <li>prawo do usunięcia danych;</li>
+                                        <li>prawo do ograniczenia przetwarzania;</li>
+                                        <li>prawo do przenoszenia danych, gdy ma zastosowanie;</li>
+                                        <li>prawo do wniesienia sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie;</li>
+                                        <li>prawo do cofnięcia zgody w dowolnym momencie, jeżeli przetwarzanie odbywa się na podstawie zgody;</li>
+                                        <li>prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (PUODO).</li>
+                                    </ul>
+                                </li>
+                                <li>W celu skorzystania z praw można napisać na adres: <a href="mailto:twojelektryk@hotmail.com" class="text-yellow-500 underline">twojelektryk@hotmail.com</a>.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 9. Pliki cookies i przechowywanie lokalne (localStorage)</h3>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>Serwis wykorzystuje wyłącznie niezbędne technologie przechowywania lokalnego w przeglądarce użytkownika, w szczególności <span class="text-white">localStorage</span> (do zapamiętania informacji o akceptacji komunikatu prywatności).</li>
+                                <li>Serwis nie wykorzystuje własnych cookies analitycznych ani reklamowych.</li>
+                                <li>Zewnętrzna mapa Google Maps nie jest ładowana automatycznie podczas otwierania strony – połączenie z serwerami Google następuje dopiero po wyraźnym kliknięciu przycisku „Załaduj mapę Google Maps”.</li>
+                                <li>Użytkownik może w każdej chwili usunąć zapisane dane lub zmienić ustawienia cookies w swojej przeglądarce.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 10. Bezpieczeństwo danych</h3>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>Administrator stosuje odpowiednie środki organizacyjne i techniczne, aby chronić dane przed nieuprawnionym dostępem, utratą, zmianą lub ujawnieniem.</li>
+                                <li>Dostęp do danych jest ograniczony do osób, które potrzebują go do obsługi serwisu.</li>
+                                <li>Żaden sposób przesyłania lub przechowywania danych w internecie nie gwarantuje jednak absolutnego bezpieczeństwa.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 11. Dobrowolność podania danych</h3>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>Podanie danych przez użytkownika jest dobrowolne.</li>
+                                <li>Niepodanie danych niezbędnych do obsługi zgłoszenia może uniemożliwić publikację ogłoszenia lub udzielenie odpowiedzi.</li>
+                                <li>Użytkownik nie powinien przesyłać danych nadmiarowych, w szczególności dokumentów tożsamości, danych wrażliwych ani informacji niezwiązanych z treścią zgłoszenia.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 12. Zmiany polityki prywatności</h3>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>Administrator może aktualizować niniejszą politykę w przypadku zmian prawnych, technicznych lub organizacyjnych.</li>
+                                <li>Aktualna wersja polityki jest publikowana na stronie ZleceniaElektryczne.pl.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 bg-slate-950/80 border border-slate-800 rounded-2xl text-slate-300 space-y-1">
+                            <p class="text-yellow-500 font-black">Administrator danych (kontakt w sprawach prywatności):</p>
+                            <p>Arkadiusz Kaczmarczyk</p>
+                            <p>E-mail: <a href="mailto:twojelektryk@hotmail.com" class="text-yellow-500 underline">twojelektryk@hotmail.com</a></p>
+                            <p>Serwis: <a href="https://zleceniaelektryczne.pl" target="_blank" rel="noopener noreferrer" class="text-yellow-500 underline">https://zleceniaelektryczne.pl</a></p>
+                        </div>
                     </div>
                 </div>
 
@@ -578,15 +829,15 @@
         </div>
     </footer>
 
-    <!-- BANER COOKIES -->
+    <!-- BANER COOKIES / LOCALSTORAGE -->
     <div id="cookie-bar" class="fixed bottom-0 left-0 w-full bg-slate-900 border-t border-yellow-500/50 p-5 z-[100] hidden italic shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
         <div class="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
             <div class="space-y-1">
                 <p class="text-[11px] text-white uppercase font-black italic">Informacja o prywatności</p>
                 <p class="text-[9px] text-slate-400 uppercase font-bold leading-relaxed text-justify md:text-left max-w-3xl">
-                    Używamy niezbędnych plików cookies, aby giełda działała poprawnie.
-                    <span class="text-slate-300">Nie śledzimy Cię w celach reklamowych.</span>
-                    Korzystając ze strony, akceptujesz nasze <button onclick="showPage('legal')" class="text-yellow-500 underline hover:text-yellow-400">zasady serwisu</button>.
+                    Używamy wyłącznie niezbędnego przechowywania lokalnego (localStorage), aby zapamiętać Twój wybór.
+                    <span class="text-slate-300">Nie śledzimy Cię w celach reklamowych, a mapa Google Maps ładuje się dopiero po kliknięciu.</span>
+                    Szczegóły: <button onclick="showPage('legal')" class="text-yellow-500 underline hover:text-yellow-400">Regulamin i Polityka Prywatności</button>.
                 </p>
             </div>
             <button onclick="acceptCookies()" class="bg-yellow-500 text-slate-900 px-8 py-3 rounded-xl font-black uppercase text-[10px] hover:bg-yellow-400 transition-all shadow-[0_0_15px_rgba(234,179,8,0.4)] shrink-0 active:scale-95">
@@ -623,6 +874,18 @@
                 }
             }
             window.scrollTo(0, 0);
+        }
+
+        function loadGoogleMap() {
+            const placeholder = document.getElementById('map-consent-placeholder');
+            const iframe = document.getElementById('gmaps-iframe');
+            if (iframe && iframe.dataset.src) {
+                iframe.src = iframe.dataset.src;
+                iframe.classList.remove('hidden');
+            }
+            if (placeholder) {
+                placeholder.classList.add('hidden');
+            }
         }
 
         function unlockContact(id, phone) {
