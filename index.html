@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -246,6 +245,33 @@
                         <i class="fa fa-arrow-right"></i>
                     </div>
                 </div>
+            </div>
+
+            <!-- SKRÓT ARTYKUŁU: ZAWODY AI (PODSTRONA zawody-ai.html) -->
+            <div class="max-w-2xl mx-auto mb-10">
+                <a href="zawody-ai.html" class="block card-glow p-6 rounded-2xl border border-yellow-500/30 cursor-pointer group relative overflow-hidden bg-gradient-to-r from-slate-900 via-slate-900 to-slate-850">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-yellow-500/20 text-yellow-500 text-[9px] font-black uppercase px-2 py-1 rounded border border-yellow-500/40 italic">
+                            <i class="fa fa-robot mr-1"></i> Ekspertyza • 2027–2035
+                        </span>
+                        <span class="text-slate-500 text-[9px] font-bold uppercase">Czytaj artykuł</span>
+                    </div>
+
+                    <div class="rounded-xl overflow-hidden border border-slate-800 mb-4 h-48 md:h-56">
+                        <img src="https://raw.githubusercontent.com/arekkaczmarczyk90-pixel/zleceniaelektryczne.pl/refs/heads/main/file_0000000028588210ad1c5b8c9d1e1e76.png" alt="Jakie zawody znikną przez AI? Ekspertyza na lata 2027–2035" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='https://placehold.co/800x400/0f172a/eab308?text=AI+vs+Rynek+Pracy+2027-2035';">
+                    </div>
+
+                    <h4 class="text-base font-black uppercase italic text-white group-hover:text-yellow-500 transition mb-2">
+                        Jakie zawody znikną przez AI? Ekspertyza na lata 2027–2035
+                    </h4>
+                    <p class="text-slate-400 text-xs italic leading-relaxed mb-4">
+                        Sztuczna inteligencja może w ciągu najbliższych kilku lat całkowicie zmienić rynek pracy. Zagrożone są nie tylko proste prace, ale i zawody biurowe czy medyczne. Sprawdź, dlaczego elektrycy są bezpieczni...
+                    </p>
+                    <div class="flex items-center text-yellow-500 font-black text-[10px] uppercase italic gap-1 group-hover:translate-x-1 transition-transform">
+                        <span>Czytaj pełną ekspertyzę</span>
+                        <i class="fa fa-arrow-right"></i>
+                    </div>
+                </a>
             </div>
 
             <!-- PARTNERZY -->
@@ -925,9 +951,6 @@
 
     <!-- SKRYPTY JAVASCRIPT -->
     <script>
-        /**
-         * Switches active view sections and manages lazy loading for the game iframe.
-         */
         function showPage(id) {
             try {
                 const pages = ['home', 'add', 'prices', 'contact', 'legal', 'article-news', 'game'];
@@ -960,9 +983,6 @@
             }
         }
 
-        /**
-         * Loads Google Maps iframe only after explicit user interaction.
-         */
         function loadGoogleMap() {
             try {
                 const placeholder = document.getElementById('map-consent-placeholder');
@@ -979,9 +999,6 @@
             }
         }
 
-        /**
-         * Reveals the contact phone number button/link for a listing.
-         */
         function unlockContact(id, phone) {
             try {
                 const box = document.getElementById('box-' + id);
@@ -999,9 +1016,6 @@
             }
         }
 
-        /**
-         * Checks localStorage for prior privacy banner acceptance.
-         */
         function checkCookies() {
             try {
                 if (!localStorage.getItem('cookiesAccepted_v1')) {
@@ -1013,9 +1027,6 @@
             }
         }
 
-        /**
-         * Persists privacy banner acceptance in localStorage and hides the banner.
-         */
         function acceptCookies() {
             try {
                 localStorage.setItem('cookiesAccepted_v1', 'true');
