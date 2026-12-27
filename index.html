@@ -1,1043 +1,258 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta name="robots" content="index, follow">
-    <meta name="description" content="Giełda zleceń elektrycznych – dodaj zlecenie dla elektryka, znajdź fachowca lub opublikuj ogłoszenie o poszukiwaniu pracy w branży elektrycznej i teletechnicznej.">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZLECENIA ELEKTRYCZNE | Prywatna Giełda dla Elektryków</title>
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Jakie zawody znikną przez AI? Ekspertyza na lata 2027–2035 – autor Arkadiusz Kaczmarczyk, ZleceniaElektryczne.pl.">
+    <title>Jakie zawody znikną przez AI? | ZleceniaElektryczne.pl</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: white; scroll-behavior: smooth; display: flex; flex-direction: column; min-height: 100vh; }
-        .card-glow { transition: all 0.3s ease; border: 1px solid #1e293b; background: #111827; }
-        .card-glow:hover { box-shadow: 0 0 20px rgba(234, 179, 8, 0.2); border-color: #eab308; transform: translateY(-2px); }
-        .card-glow-green { transition: all 0.3s ease; border: 1px solid #1e293b; background: #111827; }
-        .card-glow-green:hover { box-shadow: 0 0 20px rgba(34, 197, 94, 0.2); border-color: #22c55e; transform: translateY(-2px); }
-        .hidden { display: none; }
-        .map-container { filter: grayscale(1) invert(0.92) contrast(1.2); }
-        input, textarea, select { background-color: #1f2937 !important; border: 1px solid #374151 !important; color: white !important; }
-        input:focus, textarea:focus, select:focus { border-color: #eab308 !important; outline: none; }
-        main { flex: 1; }
-        .oferomat-mini-box {
-            display: flex;
-            align-items: center;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            padding: 2px 8px;
-            text-decoration: none;
-            color: #1e293b;
-            font-family: sans-serif;
-            transition: all 0.2s ease;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .oferomat-mini-box:hover {
-            border-color: #38bdf8;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-        }
-        .o-logo {
-            background: #0f172a;
-            color: white;
-            width: 20px;
-            height: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 4px;
-            font-weight: bold;
-            font-size: 12px;
-            margin-right: 6px;
-        }
-        .o-logo span { color: #38bdf8; }
-        .o-details { display: flex; flex-direction: column; }
-        .o-title { font-size: 11px; font-weight: 700; line-height: 1; }
-        .o-desc { font-size: 8px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
-        .neon-blue { border: 1px solid #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); transition: all 0.4s; }
-        .neon-blue:hover { box-shadow: 0 0 30px #3b82f6; border-color: #60a5fa; transform: translateY(-3px); }
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: white; scroll-behavior: smooth; }
     </style>
 </head>
-<body>
+<body class="bg-slate-950 text-white min-h-screen flex flex-col">
 
-    <!-- Baner Oferomatu -->
-    <div class="fixed top-1 left-2 z-[60]">
-        <a href="https://oferomat.pl" target="_blank" rel="noopener noreferrer" class="oferomat-mini-box">
-            <div class="o-logo">O<span>.</span></div>
-            <div class="o-details">
-                <span class="o-title">Oferomat.pl</span>
-                <span class="o-desc">Porównaj oferty</span>
-            </div>
-        </a>
-    </div>
-
-    <!-- Header -->
-    <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40 pt-7 sm:pt-0">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            <!-- Logo strony -->
-            <div class="flex items-center space-x-2 cursor-pointer" onclick="showPage('home')">
-                <div class="bg-yellow-500 text-slate-900 w-8 h-8 rounded-lg flex items-center justify-center shadow-[0_0_15px_#eab308] shrink-0">
-                    <i class="fa fa-bolt text-lg animate-pulse"></i>
+    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="bg-yellow-500 text-slate-900 w-8 h-8 rounded-lg flex items-center justify-center shadow-[0_0_12px_#eab308] shrink-0">
+                    <i class="fa fa-bolt text-sm"></i>
                 </div>
-                <span class="text-lg sm:text-xl font-black tracking-tighter uppercase italic">Zlecenia<span class="text-yellow-500">Elektryczne</span></span>
-            </div>
+                <span class="text-base sm:text-lg font-black tracking-tighter uppercase italic">
+                    Zlecenia<span class="text-yellow-500">Elektryczne</span>
+                </span>
+            </a>
 
-            <!-- Menu Nawigacji -->
-            <nav class="hidden md:flex items-center space-x-6 text-xs font-bold uppercase italic">
-                <button onclick="showPage('home')" class="hover:text-yellow-500 transition">Giełda</button>
-                <button onclick="showPage('prices')" class="hover:text-yellow-500 transition">Cennik</button>
-                <button onclick="showPage('game')" class="text-yellow-400 hover:text-yellow-300 transition">
-                    <i class="fa fa-gamepad mr-1"></i>Gra
-                </button>
-                <button onclick="showPage('contact')" class="hover:text-yellow-500 transition">Kontakt</button>
-                <button onclick="showPage('add')" class="bg-yellow-500 text-slate-900 px-4 py-2 rounded-full hover:bg-yellow-400 transition">Dodaj ogłoszenie</button>
-            </nav>
-
-            <div class="flex md:hidden items-center gap-3">
-                <button class="text-yellow-400 text-xs font-black uppercase italic" onclick="showPage('game')">
-                    <i class="fa fa-gamepad mr-1"></i>Gra
-                </button>
-                <button class="text-yellow-500 text-2xl" onclick="showPage('add')"><i class="fa fa-plus-circle"></i></button>
-            </div>
+            <a href="index.html" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-yellow-500 hover:text-slate-900 text-slate-200 border border-slate-700 px-3.5 py-2 rounded-xl text-xs font-black uppercase italic transition">
+                <i class="fa fa-arrow-left"></i> Wróć do giełdy
+            </a>
         </div>
     </header>
 
-    <!-- MAPA (Ładowana dopiero po zgodzie użytkownika) -->
-    <section id="map-section" class="w-full h-[200px] border-b border-slate-800 relative bg-slate-900 flex items-center justify-center overflow-hidden">
-        <div id="map-consent-placeholder" class="relative z-10 text-center px-4">
-            <p class="text-[10px] font-bold uppercase text-slate-400 tracking-wider mb-3">
-                <i class="fa fa-map-marked-alt text-yellow-500 mr-1"></i> Mapa Polski (Google Maps) jest zablokowana do czasu wyrażenia zgody
-            </p>
-            <button onclick="loadGoogleMap()" class="bg-slate-800 hover:bg-yellow-500 hover:text-slate-900 text-white border border-slate-700 hover:border-yellow-500 px-5 py-2.5 rounded-xl font-black text-[10px] uppercase italic transition shadow-lg">
-                Załaduj mapę Google Maps
-            </button>
-        </div>
-        <iframe id="gmaps-iframe" class="w-full h-full map-container opacity-30 hidden" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d2500000!2d19.1451!3d52.0689!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spl!2spl!4v1700000000000" frameborder="0" loading="lazy" title="Mapa Polski"></iframe>
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a] to-transparent pointer-events-none"></div>
-    </section>
-
-    <main class="container mx-auto px-4 py-8">
-
-        <!-- SEKCJA: HOME -->
-        <section id="home">
-            <div class="flex flex-wrap gap-2 mb-8 justify-center">
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Warszawa</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Katowice</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Wrocław</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Kraków</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Poznań</span>
-            </div>
-
-            <!-- SEKCJA ZLECENIA (KLIENT ZLECA) -->
-            <div class="max-w-2xl mx-auto mb-10 space-y-4">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="text-yellow-500 text-xs font-black uppercase italic tracking-widest"><i class="fa fa-briefcase mr-1"></i> Najnowsze Zlecenia</span>
-                    <div class="h-[1px] bg-slate-800 flex-grow"></div>
-                </div>
-
-                <div class="card-glow p-6 rounded-2xl border border-slate-800">
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-yellow-500 font-black italic text-xs uppercase tracking-tighter">Zlecenie #VZ-883</span>
-                        <span class="text-slate-500 text-[9px] font-bold uppercase tracking-widest">BEZPŁATNE</span>
-                    </div>
-                    <h3 class="text-lg font-black uppercase italic mb-1">Awaria - brak prądu</h3>
-                    <p class="text-blue-400 text-[10px] font-bold uppercase mb-4"><i class="fa fa-map-marker-alt mr-1"></i> Wrocław (Krzyki)</p>
-                    <p class="text-slate-400 text-xs italic mb-6 leading-relaxed">Wyrzuca różnicówkę przy próbie włączenia światła w kuchni. Pilne.</p>
-
-                    <div id="box-3">
-                        <button onclick="unlockContact('3', 'Wersja testowa')" class="w-full bg-blue-600 hover:bg-blue-500 text-white py-4 rounded-xl font-black text-[10px] uppercase italic transition shadow-lg">
-                            Pokaż numer telefonu
-                        </button>
-                    </div>
-                </div>
-
-                <!-- POZOSTAŁE OGŁOSZENIA -->
-                <div class="card-glow-green p-6 rounded-2xl border border-slate-800">
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="bg-green-500/20 text-green-400 text-[9px] font-black uppercase px-2 py-1 rounded border border-green-500/30 italic">
-                            PRZYJMĘ ZLECENIA / PODWYKONAWSTWO
-                        </span>
-                        <span class="text-slate-500 text-[9px] font-bold uppercase">Wolne terminy</span>
-                    </div>
-
-                    <h3 class="text-lg font-black uppercase italic mb-1 text-white">
-                        Elektryka, teletechnika, montaż kamer i sieci internetowych
-                    </h3>
-
-                    <p class="text-green-400 text-[10px] font-bold uppercase mb-4">
-                        <i class="fa fa-map-marker-alt mr-1"></i> Warszawa | Katowice | Wrocław i okolice
-                    </p>
-
-                    <p class="text-slate-400 text-xs italic mb-6 leading-relaxed">
-                        Przyjmę zlecenia oraz podwykonawstwo w zakresie instalacji elektrycznych i teletechnicznych. Oferuję profesjonalny montaż kamer (monitoring CCTV), wykonywanie oraz konfigurowanie sieci internetowych (LAN/Wi-Fi), a także pełny zakres prac elektrycznych. Szybka realizacja i rzetelne wykonanie.
-                    </p>
-
-                    <div id="box-p2">
-                        <button onclick="unlockContact('p2', 'Wkrótce')" class="w-full bg-green-600 hover:bg-green-500 text-white py-4 rounded-xl font-black text-[10px] uppercase italic transition shadow-lg">
-                            Pokaż numer do fachowca
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SEKCJA TABLICA: SZUKAM PRACY / PODWYKONAWSTWA -->
-            <div class="max-w-2xl mx-auto mb-10">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="text-blue-400 text-xs font-black uppercase italic tracking-widest"><i class="fa fa-user-check mr-1"></i> Szukam Pracy / Podwykonawstwa</span>
-                    <div class="h-[1px] bg-slate-800 flex-grow"></div>
-                </div>
-
-                <div class="neon-blue p-6 rounded-2xl bg-slate-900">
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="bg-blue-500/20 text-blue-400 text-[9px] font-black uppercase px-2 py-1 rounded border border-blue-500/30 italic">
-                            SZUKAM STAŁEJ PRACY / SERWIS
-                        </span>
-                        <span class="text-slate-500 text-[9px] font-bold uppercase">SEP G1 do 1 kV</span>
-                    </div>
-
-                    <h3 class="text-lg font-black uppercase italic mb-1 text-white">
-                        Elektryk z uprawnieniami SEP do 1 kV (Eksploatacja) – Szukam pracy
-                    </h3>
-
-                    <p class="text-blue-400 text-[10px] font-bold uppercase mb-4">
-                        <i class="fa fa-map-marker-alt mr-1"></i> Warszawa i okolice | Prawo Jazdy Kat. B
-                    </p>
-
-                    <p class="text-slate-300 text-xs italic mb-4 leading-relaxed">
-                        Mam 36 lat, posiadam uprawnienia SEP G1 do 1 kV (eksploatacja) oraz kilkuletnie doświadczenie w branży elektrycznej. Szukam stałej pracy jako elektryk lub pomocnik elektryka na terenie Warszawy i okolic.
-                    </p>
-
-                    <p class="text-slate-400 text-xs italic mb-6 leading-relaxed">
-                        Szukam pracy bez ciężkiego dźwigania i dużych obciążeń fizycznych. Mogę wykonywać m.in. montaż, naprawy, podłączanie urządzeń, osprzętu elektrycznego oraz prace serwisowe. Jestem sumienny, dokładny i odpowiedzialny.
-                    </p>
-
-                    <div id="box-p3">
-                        <button onclick="unlockContact('p3', '786 259 909')" class="w-full bg-blue-600 hover:bg-blue-500 text-white py-4 rounded-xl font-black text-[10px] uppercase italic transition shadow-[0_0_15px_rgba(37,99,235,0.4)]">
-                            Pokaż numer telefonu
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SKRÓT ARTYKUŁU -->
-            <div class="max-w-2xl mx-auto mb-10">
-                <div onclick="showPage('article-news')" class="card-glow p-6 rounded-2xl border border-yellow-500/30 cursor-pointer group relative overflow-hidden bg-gradient-to-r from-slate-900 via-slate-900 to-slate-850">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="bg-yellow-500/20 text-yellow-500 text-[9px] font-black uppercase px-2 py-1 rounded border border-yellow-500/40 italic">
-                            <i class="fa fa-newspaper mr-1"></i> Rynkowe Trendy
-                        </span>
-                        <span class="text-slate-500 text-[9px] font-bold uppercase">Czytaj artykuł</span>
-                    </div>
-
-                    <div class="rounded-xl overflow-hidden border border-slate-800 mb-4 h-48 md:h-56">
-                        <img src="https://raw.githubusercontent.com/arekkaczmarczyk90-pixel/zleceniaelektryczne.pl/ce70e257a8ef40417dc36fffde730c5cfd9a1dab/file_00000000e68c82109ed09bd3d9f3e990.png" alt="Sukces finansowy i wysokie zarobki elektryka" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='https://placehold.co/800x400/0f172a/eab308?text=Zlecenia+Elektryczne';">
-                    </div>
-
-                    <h4 class="text-base font-black uppercase italic text-white group-hover:text-yellow-500 transition mb-2">
-                        Przełom na rynku pracy: Czy elektryk wkrótce zarobi więcej niż lekarz?
-                    </h4>
-                    <p class="text-slate-400 text-xs italic leading-relaxed mb-4">
-                        Rosnący deficyt fachowców, boom na fotowoltaikę, pompy ciepła i nowoczesną automatykę domową wywracają rynek do góry nogami. Stawki godzinowe za pracę wykwalifikowanych elektryków rosną w zastraszającym tempie...
-                    </p>
-                    <div class="flex items-center text-yellow-500 font-black text-[10px] uppercase italic gap-1 group-hover:translate-x-1 transition-transform">
-                        <span>Czytaj pełny artykuł</span>
-                        <i class="fa fa-arrow-right"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SKRÓT ARTYKUŁU: ZAWODY AI (PODSTRONA zawody-ai.html) -->
-            <div class="max-w-2xl mx-auto mb-10">
-                <a href="zawody-ai.html" class="block card-glow p-6 rounded-2xl border border-yellow-500/30 cursor-pointer group relative overflow-hidden bg-gradient-to-r from-slate-900 via-slate-900 to-slate-850">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="bg-yellow-500/20 text-yellow-500 text-[9px] font-black uppercase px-2 py-1 rounded border border-yellow-500/40 italic">
-                            <i class="fa fa-robot mr-1"></i> Ekspertyza • 2027–2035
-                        </span>
-                        <span class="text-slate-500 text-[9px] font-bold uppercase">Czytaj artykuł</span>
-                    </div>
-
-                    <div class="rounded-xl overflow-hidden border border-slate-800 mb-4 h-48 md:h-56">
-                        <img src="https://raw.githubusercontent.com/arekkaczmarczyk90-pixel/zleceniaelektryczne.pl/refs/heads/main/file_0000000028588210ad1c5b8c9d1e1e76.png" alt="Jakie zawody znikną przez AI? Ekspertyza na lata 2027–2035" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='https://placehold.co/800x400/0f172a/eab308?text=AI+vs+Rynek+Pracy+2027-2035';">
-                    </div>
-
-                    <h4 class="text-base font-black uppercase italic text-white group-hover:text-yellow-500 transition mb-2">
-                        Jakie zawody znikną przez AI? Ekspertyza na lata 2027–2035
-                    </h4>
-                    <p class="text-slate-400 text-xs italic leading-relaxed mb-4">
-                        Sztuczna inteligencja może w ciągu najbliższych kilku lat całkowicie zmienić rynek pracy. Zagrożone są nie tylko proste prace, ale i zawody biurowe czy medyczne. Sprawdź, dlaczego elektrycy są bezpieczni...
-                    </p>
-                    <div class="flex items-center text-yellow-500 font-black text-[10px] uppercase italic gap-1 group-hover:translate-x-1 transition-transform">
-                        <span>Czytaj pełną ekspertyzę</span>
-                        <i class="fa fa-arrow-right"></i>
-                    </div>
-                </a>
-            </div>
-
-            <!-- PARTNERZY -->
-            <section class="container mx-auto px-4 py-8">
-                <div class="flex items-center gap-4 mb-10">
-                    <div class="h-[1px] bg-slate-800 flex-grow"></div>
-                    <h3 class="text-xs font-black uppercase italic text-slate-500 tracking-[0.3em]">Nasi Partnerzy</h3>
-                    <div class="h-[1px] bg-slate-800 flex-grow"></div>
-                </div>
-
-                <div class="grid grid-cols-1 max-w-md mx-auto gap-6">
-                    <div class="cursor-pointer neon-blue bg-slate-900 p-6 rounded-2xl text-center group relative overflow-hidden h-[200px] flex flex-col justify-center">
-                        <div class="absolute top-2 right-2 bg-blue-500 text-white text-[7px] font-black px-1 rounded uppercase tracking-tighter shadow-sm z-10">Zaufany</div>
-                        <div class="transition-all duration-500 group-hover:opacity-0 group-hover:scale-50">
-                            <div class="w-16 h-16 bg-blue-600/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                                <i class="fa fa-wifi text-3xl text-blue-500"></i>
-                            </div>
-                            <h5 class="text-[11px] font-black uppercase italic text-blue-400">FREENET</h5>
-                            <p class="text-[8px] text-slate-500 mb-2 uppercase italic font-bold">Jastrzębie-Zdrój</p>
-                            <div class="text-yellow-500 text-[8px]"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
-                        </div>
-                        <div class="absolute inset-0 p-4 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-10 group-hover:translate-y-0 bg-slate-900 border-2 border-blue-500/50 rounded-2xl">
-                            <h5 class="text-[10px] font-black uppercase text-blue-400 mb-1">FREENET</h5>
-                            <p class="text-white text-[9px] font-bold uppercase mb-2"><i class="fa fa-map-marker-alt text-blue-500 mr-1"></i> Jastrzębie</p>
-                            <p class="text-slate-400 text-[8px] italic leading-tight mb-3 uppercase font-bold">Internet radiowy, Serwis Komputerowy i pomoc techniczna.</p>
-                            <a href="tel:+48790647236" class="bg-blue-600 text-white text-[10px] font-black py-2 px-6 rounded-lg uppercase hover:bg-blue-500 transition shadow-[0_0_15px_rgba(37,99,235,0.4)]">
-                                <i class="fa fa-phone-alt mr-1"></i> 790 647 236
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </section>
-
-        <!-- PODSTRONA: GRA AREK ELEKTRYK -->
-        <section id="game" class="hidden max-w-5xl mx-auto py-4">
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-                <button onclick="showPage('home')" class="inline-flex items-center gap-2 text-yellow-500 font-black text-xs uppercase italic hover:underline">
-                    <i class="fa fa-arrow-left"></i> Wróć do giełdy
-                </button>
-                <a href="arek_elektryk.html" target="_blank" rel="noopener noreferrer" class="bg-yellow-500 hover:bg-yellow-400 text-slate-900 px-4 py-2 rounded-xl font-black text-[10px] uppercase italic transition shadow-lg">
-                    <i class="fa fa-expand mr-1"></i> Otwórz na pełnym ekranie
-                </a>
-            </div>
-
-            <div class="bg-slate-900 border border-yellow-500/40 rounded-3xl overflow-hidden shadow-[0_0_30px_rgba(234,179,8,0.15)]">
-                <div class="px-6 py-4 border-b border-slate-800 flex flex-wrap justify-between items-center gap-2">
-                    <div>
-                        <h2 class="text-lg sm:text-xl font-black uppercase italic text-white">
-                            Arek — <span class="text-yellow-500">Elektryk w Akcji</span>
-                        </h2>
-                        <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
-                            Skacz nad bezpiecznikami, unikaj błyskawic i zbieraj śrubokręty oraz obcinaczki boczne!
-                        </p>
-                    </div>
-                </div>
-
-                <iframe
-                    id="game-iframe"
-                    data-src="arek_elektryk.html"
-                    class="w-full h-[540px] sm:h-[620px] border-0 bg-slate-950 block"
-                    allowfullscreen
-                    title="Arek — Elektryk w Akcji">
-                </iframe>
-            </div>
-        </section>
-
-        <!-- PODSTRONA: ARTYKUŁ -->
-        <section id="article-news" class="hidden max-w-3xl mx-auto py-6 italic">
-            <button onclick="showPage('home')" class="mb-6 inline-flex items-center gap-2 text-yellow-500 font-black text-xs uppercase hover:underline">
-                <i class="fa fa-arrow-left"></i> Wróć do giełdy
-            </button>
-            <article class="bg-slate-900 p-8 rounded-3xl border border-slate-800 shadow-2xl leading-relaxed space-y-6">
-                <div class="border-b border-slate-800 pb-6">
-                    <span class="text-yellow-500 text-[10px] font-black uppercase tracking-widest block mb-2">Raport Rynkowy</span>
-                    <h1 class="text-2xl md:text-3xl font-black uppercase italic text-white tracking-tight leading-tight">
-                        Elektryk z pensją wyższą niż lekarz? Rynek pracy przeżywa potężne przewartościowanie
-                    </h1>
-                </div>
-
-                <div class="rounded-2xl overflow-hidden border border-slate-800 shadow-xl my-4">
-                    <img src="https://raw.githubusercontent.com/arekkaczmarczyk90-pixel/zleceniaelektryczne.pl/ce70e257a8ef40417dc36fffde730c5cfd9a1dab/file_00000000e68c82109ed09bd3d9f3e990.png" alt="Sukces finansowy w branży elektrycznej" class="w-full h-64 md:h-96 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x400/0f172a/eab308?text=Zlecenia+Elektryczne';">
-                    <p class="text-[9px] text-slate-500 text-center py-2 bg-slate-950 font-bold uppercase tracking-wider">Sukces finansowy i wysokie zarobki w branży elektrycznej biją kolejne rekordy.</p>
-                </div>
-
-                <p class="text-slate-300 text-xs font-bold uppercase">
-                    Jeszcze dekadę temu to studia medyczne czy prawnicze uważane były za jedyną gwarancję najwyższych zarobków. Dziś rzeczywistość rynkowa zaskakuje nawet samych ekonomistów.
-                </p>
-
-                <div class="space-y-4 text-slate-400 text-xs">
-                    <h3 class="text-white font-black text-sm uppercase italic">Dlaczego finanse fachowców idą w górę?</h3>
-                    <p>
-                        Głównym czynnikiem jest drastyczny niedobór młodych kadr. Odejście doświadczonych elektryków na emeryturę oraz wieloletni spadek popularności szkół zawodowych doprowadziły do luki pokoleniowej. Jednocześnie zapotrzebowanie na usługi instalacyjne dynamicznie rośnie.
-                    </p>
-                    <p>
-                        Transformacja energetyczna, inteligentne domy (Smart Home), stacje ładowania pojazdów elektrycznych czy kompleksowe wymiany instalacji w starym budownictwie sprawiają, że wykwalifikowany elektryk z pełnymi uprawnieniami SEP posiada umiejętności na wagę złota.
-                    </p>
-                </div>
-
-                <div class="bg-black/50 border-l-4 border-yellow-500 p-4 rounded-r-xl my-6">
-                    <p class="text-yellow-500 text-xs font-black uppercase">
-                        "Samodzielny wykonawca realizujący kompleksowe instalacje w domach jednorodzinnych potrafi w sezonie osiągać przychody przewyższające zarobki specjalistów z wielu innych branż."
-                    </p>
-                </div>
-
-                <div class="space-y-4 text-slate-400 text-xs">
-                    <h3 class="text-white font-black text-sm uppercase italic">Podsumowanie</h3>
-                    <p>
-                        Czas, w którym praca fizyczna połączona z wiedzą techniczną była niedoceniana, odchodzi w przeszłość. Wszystko wskazuje na to, że w najbliższych latach usługi elektryczne będą stale drożeć, a dobrze wyszkoleni specjaliści dyktować będą własne warunki finansowe na rynku.
-                    </p>
-                </div>
-
-                <div class="pt-6 border-t border-slate-800 flex justify-between items-center">
-                    <button onclick="showPage('home')" class="bg-yellow-500 text-slate-900 px-6 py-3 rounded-xl font-black uppercase text-[10px] hover:bg-yellow-400 transition">
-                        Powrót do giełdy
-                    </button>
-                    <button onclick="showPage('add')" class="text-blue-400 text-[10px] font-black uppercase hover:underline">
-                        Dodaj własne ogłoszenie
-                    </button>
-                </div>
-            </article>
-        </section>
-
-        <!-- INFORMACJA O ZAWIESZENIU PUBLIKACJI OGŁOSZEŃ -->
-        <section id="add" class="hidden max-w-2xl mx-auto py-12 px-4">
-            <div class="relative overflow-hidden bg-slate-900 p-8 md:p-10 rounded-3xl border border-yellow-500/40 shadow-2xl text-center">
-                <div class="absolute -top-16 -right-16 w-40 h-40 bg-yellow-500/10 rounded-full blur-3xl"></div>
-
-                <div class="relative z-10">
-                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center">
-                        <i class="fa fa-pause-circle text-4xl text-yellow-500"></i>
-                    </div>
-
-                    <span class="inline-block px-4 py-2 mb-5 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 text-[10px] font-black uppercase tracking-widest">
-                        Komunikat serwisu
+    <main class="flex-1 container mx-auto px-4 py-8">
+        <article class="max-w-4xl mx-auto bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden p-6 md:p-10 space-y-8 shadow-2xl">
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center gap-2 text-[10px] font-black uppercase tracking-wider">
+                    <span class="bg-yellow-500 text-slate-900 px-2.5 py-1 rounded italic">
+                        Ekspertyza • 2027–2035
                     </span>
+                    <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded border border-slate-700">
+                        Autor: Arkadiusz Kaczmarczyk
+                    </span>
+                </div>
 
-                    <h3 class="text-2xl md:text-3xl font-black uppercase italic text-white mb-5">
-                        Publikacja ogłoszeń
-                        <span class="block text-yellow-500 mt-1">zawieszona</span>
-                    </h3>
+                <h1 class="text-2xl md:text-4xl font-black uppercase italic leading-tight text-white">
+                    Jakie zawody znikną przez AI? <span class="text-yellow-500">Ekspertyza na lata 2027–2035</span>
+                </h1>
 
-                    <div class="w-16 h-1 bg-yellow-500 mx-auto rounded-full mb-6"></div>
-
-                    <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-5">
-                        Informujemy, że przyjmowanie oraz publikowanie nowych ogłoszeń w serwisie zostało czasowo zawieszone.
+                <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
+                    <img
+                        src="https://raw.githubusercontent.com/arekkaczmarczyk90-pixel/zleceniaelektryczne.pl/refs/heads/main/file_0000000028588210ad1c5b8c9d1e1e76.png"
+                        onerror="this.onerror=null;this.src='https://placehold.co/960x480/0f172a/eab308?text=AI+vs+Rynek+Pracy+2027-2035';"
+                        alt="Jakie zawody znikną przez AI? Ekspertyza na lata 2027–2035"
+                        class="w-full h-64 md:h-96 object-cover"
+                    >
+                    <p class="text-[10px] text-slate-400 text-center py-2 bg-slate-950 font-bold uppercase tracking-wider">
+                        Ilustracja wygenerowana przez sztuczną inteligencję (AI)
                     </p>
+                </div>
 
-                    <p class="text-white font-bold text-sm md:text-base mb-8">
-                        Zawieszenie obowiązuje do odwołania.
-                    </p>
-
-                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5">
-                        <i class="fa fa-info-circle text-yellow-500 text-xl mb-3"></i>
-                        <p class="text-slate-400 text-xs leading-relaxed">
-                            O ewentualnym wznowieniu możliwości dodawania ogłoszeń poinformujemy w serwisie.
-                            Prosimy o śledzenie aktualnych komunikatów.
-                        </p>
-                    </div>
-
-                    <p class="text-[9px] text-slate-600 uppercase tracking-widest font-bold mt-7">
-                        Dziękujemy za zrozumienie
-                    </p>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                    Sztuczna inteligencja może w ciągu najbliższych kilku lat całkowicie zmienić rynek pracy. Co ciekawe, zagrożone są nie tylko proste prace fizyczne, ale również zawody wymagające wieloletnich studiów, w tym lekarze, prawnicy, księgowi czy programiści.
+                </p>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                    Nie oznacza to jednak, że wszystkie te zawody całkowicie znikną. W wielu przypadkach jedna osoba wspomagana przez AI będzie mogła wykonać pracę, którą wcześniej wykonywało kilka lub kilkanaście osób.
+                </p>
+                <div class="bg-slate-950/60 border-l-4 border-yellow-500 p-4 rounded-r-xl text-sm text-slate-200">
+                    Według Międzynarodowej Organizacji Pracy (ILO) około <strong class="text-yellow-400">25% pracowników na świecie</strong> wykonuje zawody w pewnym stopniu narażone na automatyzację przez generatywną AI.
                 </div>
             </div>
-        </section>
 
-        <!-- CENNIK -->
-        <section id="prices" class="hidden max-w-4xl mx-auto">
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl italic">
-                <div class="text-center mb-8">
-                    <h2 class="text-white font-black uppercase text-2xl tracking-tighter italic">Orientacyjny Cennik Usług</h2>
-                    <p class="text-yellow-500 text-[10px] font-bold uppercase tracking-widest mt-2">Uśrednione stawki rynkowe - ogólnopolskie</p>
+            <div class="space-y-4">
+                <h2 class="text-xl md:text-2xl font-black uppercase italic text-white">
+                    1. Zawody najbardziej <span class="text-red-400">zagrożone</span> przez AI
+                </h2>
+                <div class="overflow-x-auto bg-slate-950/60 border border-slate-800 rounded-2xl">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-800/80 text-xs uppercase text-slate-300">
+                            <tr>
+                                <th class="px-4 py-3 font-black">Zawód</th>
+                                <th class="px-4 py-3 font-black">Ryzyko ograniczenia liczby stanowisk</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800">
+                            <tr><td class="px-4 py-2.5">Telemarketer</td><td class="px-4 py-2.5 font-bold text-red-400">Bardzo wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Pracownik wprowadzający dane</td><td class="px-4 py-2.5 font-bold text-red-400">Bardzo wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Kasjer bankowy</td><td class="px-4 py-2.5 font-bold text-red-400">Bardzo wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Pracownik call center</td><td class="px-4 py-2.5 font-bold text-red-400">Bardzo wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Kasjer sklepowy</td><td class="px-4 py-2.5 font-bold text-orange-400">Wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Pracownik poczty</td><td class="px-4 py-2.5 font-bold text-orange-400">Wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Sekretarka</td><td class="px-4 py-2.5 font-bold text-orange-400">Wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Tłumacz</td><td class="px-4 py-2.5 font-bold text-orange-400">Wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Grafik komputerowy</td><td class="px-4 py-2.5 font-bold text-orange-400">Wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Księgowy</td><td class="px-4 py-2.5 font-bold text-orange-400">Wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Doradca podatkowy</td><td class="px-4 py-2.5 font-bold text-yellow-400">Średnie–wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Dziennikarz</td><td class="px-4 py-2.5 font-bold text-yellow-400">Średnie–wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Programista</td><td class="px-4 py-2.5 font-bold text-yellow-400">Średnie–wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Radiolog</td><td class="px-4 py-2.5 font-bold text-amber-300">Średnie</td></tr>
+                            <tr><td class="px-4 py-2.5">Prawnik</td><td class="px-4 py-2.5 font-bold text-amber-300">Średnie</td></tr>
+                            <tr><td class="px-4 py-2.5">Analityk finansowy</td><td class="px-4 py-2.5 font-bold text-orange-400">Wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Montażysta filmowy</td><td class="px-4 py-2.5 font-bold text-orange-400">Wysokie</td></tr>
+                            <tr><td class="px-4 py-2.5">Pracownik biurowy</td><td class="px-4 py-2.5 font-bold text-red-400">Bardzo wysokie</td></tr>
+                        </tbody>
+                    </table>
                 </div>
+                <p class="text-xs text-slate-400 italic">
+                    To jakościowa ocena ryzyka automatyzacji, a nie oficjalne procentowe prawdopodobieństwo likwidacji zawodów. Raporty ILO i Światowego Forum Ekonomicznego wskazują szczególnie na zagrożenie dla zawodów administracyjnych i powtarzalnej pracy umysłowej.
+                </p>
+            </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div class="space-y-4">
-                        <h3 class="text-blue-500 font-black text-xs uppercase border-b border-blue-500/20 pb-2">Instalacje i Montaż</h3>
-                        <div class="flex justify-between text-[11px] text-slate-300 uppercase font-bold"><span>Punkt elektryczny (podejście)</span><span class="text-white">140 - 220 zł</span></div>
-                        <div class="flex justify-between text-[11px] text-slate-300 uppercase font-bold"><span>Montaż rozdzielnicy (robocizna)</span><span class="text-white">od 800 zł</span></div>
-                        <div class="flex justify-between text-[11px] text-slate-300 uppercase font-bold"><span>Montaż punktu kamer (CCTV)</span><span class="text-white">150 - 300 zł</span></div>
-                        <div class="flex justify-between text-[11px] text-slate-300 uppercase font-bold"><span>Podłączenie AGD (z wpisem do gwarancji)</span><span class="text-white">150 - 250 zł</span></div>
-                        <div class="flex justify-between text-[11px] text-slate-300 uppercase font-bold"><span>Montaż osprzętu (gniazdko/łącznik)</span><span class="text-white">25 - 45 zł</span></div>
-                        <div class="flex justify-between text-[11px] text-slate-300 uppercase font-bold"><span>Układanie przewodu (mb)</span><span class="text-white">8 - 15 zł</span></div>
+            <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <h2 class="text-xl font-black uppercase italic text-white">
+                    2. Czy radiolog rzeczywiście straci pracę?
+                </h2>
+                <p class="text-sm text-slate-300">Radiolog jest bardzo ciekawym przypadkiem, ponieważ AI potrafi analizować:</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-200 list-disc list-inside">
+                    <li>zdjęcia RTG</li>
+                    <li>rezonans magnetyczny (MRI)</li>
+                    <li>tomografię komputerową (CT)</li>
+                    <li>mammografię</li>
+                    <li>zmiany nowotworowe</li>
+                    <li>złamania kości</li>
+                    <li>niektóre zmiany zapalne</li>
+                </ul>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Według jednego z modeli naukowych AI może zmniejszyć liczbę godzin potrzebnych radiologom na wykonywanie pracy o około <strong class="text-yellow-400">33% w ciągu pięciu lat</strong>. Nie oznacza to jednak zwolnienia 33% lekarzy. Autorzy wskazują, że rosnąca liczba badań może pochłonąć te oszczędności czasu. Radiolog nie zniknie, ale jego praca może wyglądać zupełnie inaczej: AI przygotuje opis i zaznaczy podejrzane zmiany, a lekarz będzie je weryfikował i brał odpowiedzialność za diagnozę.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-xl md:text-2xl font-black uppercase italic text-white">
+                    3. Zawody, które mogą mocno ucierpieć
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 space-y-1.5">
+                        <h3 class="font-black text-yellow-500 uppercase italic text-sm">Księgowy</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">AI będzie mogła analizować faktury, rozliczenia, dokumenty i przygotowywać deklaracje. Najbardziej zagrożone są stanowiska wykonujące proste, powtarzalne czynności.</p>
                     </div>
-
-                    <div class="space-y-4">
-                        <h3 class="text-blue-500 font-black text-xs uppercase border-b border-blue-500/20 pb-2">Teletechnika, Serwis, Pomiary</h3>
-                        <div class="flex justify-between text-[11px] text-slate-300 uppercase font-bold"><span>Konfiguracja sieci / Wi-Fi / LAN</span><span class="text-white">200 - 400 zł</span></div>
-                        <div class="flex justify-between text-[11px] text-slate-300 uppercase font-bold"><span>Pogotowie lokatorskie 24h</span><span class="text-white">od 350 zł</span></div>
-                        <div class="flex justify-between text-[11px] text-slate-300 uppercase font-bold"><span>Pomiary elektryczne (za 1 pkt)</span><span class="text-white">20 - 45 zł</span></div>
-                        <div class="flex justify-between text-[11px] text-slate-300 uppercase font-bold"><span>Wymiana licznika / WLZ</span><span class="text-white">250 - 500 zł</span></div>
-                        <div class="flex justify-between text-[11px] text-slate-300 uppercase font-bold"><span>Lokalizacja usterki (diagnoza)</span><span class="text-white">150 - 300 zł</span></div>
-                        <div class="flex justify-between text-[11px] text-slate-300 uppercase font-bold"><span>Bruzdownie w betonie (mb)</span><span class="text-white">40 - 70 zł</span></div>
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 space-y-1.5">
+                        <h3 class="font-black text-yellow-500 uppercase italic text-sm">Prawnik</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">AI może analizować przepisy, orzeczenia sądowe, umowy i przygotowywać pisma. Szczególnie zagrożone mogą być stanowiska początkujących prawników.</p>
                     </div>
-                </div>
-
-                <div class="mt-10 p-4 bg-black/50 border-l-2 border-yellow-500 rounded-r-xl">
-                    <p class="text-[9px] text-slate-400 leading-relaxed uppercase font-bold">
-                        <span class="text-yellow-500">INFORMACJA PRAWNA:</span> Powyższe zestawienie cen ma charakter wyłącznie poglądowy i informacyjny. Ceny nie stanowią oferty handlowej w rozumieniu Art. 66 par. 1 Kodeksu Cywilnego. Każdy wykonawca na portalu ustala ceny indywidualnie.
-                    </p>
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 space-y-1.5">
+                        <h3 class="font-black text-yellow-500 uppercase italic text-sm">Programista</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Zamiast zespołu dziesięciu osób firma może potrzebować mniejszego zespołu wspomaganego przez AI. Nie oznacza to końca programowania, ale zmieni wymagania wobec pracowników.</p>
+                    </div>
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 space-y-1.5">
+                        <h3 class="font-black text-yellow-500 uppercase italic text-sm">Dziennikarz</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">AI już umożliwia tworzenie artykułów, lektorów, materiałów wideo i tłumaczeń. Trudniej zastąpić reportera, który osobiście dociera do świadków i prowadzi wywiady.</p>
+                    </div>
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 space-y-1.5 sm:col-span-2">
+                        <h3 class="font-black text-yellow-500 uppercase italic text-sm">Kierowca</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">W perspektywie kolejnych kilkunastu lat zagrożeni mogą być kierowcy taksówek, ciężarówek i autobusów. Tutaj jednak rozwój zależy również od przepisów, infrastruktury i bezpieczeństwa.</p>
+                    </div>
                 </div>
             </div>
-        </section>
 
-        <!-- KONTAKT -->
-        <section id="contact" class="hidden max-w-xl mx-auto text-center py-20 italic">
-            <h2 class="text-3xl font-black text-yellow-500 uppercase italic mb-6">Kontakt</h2>
-            <p class="text-slate-400 uppercase font-bold text-sm leading-loose">
-                Masz pytania dotyczące ogłoszeń lub serwisu? <br>
-                <a href="mailto:twojelektryk@hotmail.com" class="text-white block mt-4 text-xl hover:underline">twojelektryk@hotmail.com</a>
-            </p>
-        </section>
-
-        <!-- REGULAMIN I POLITYKA PRYWATNOŚCI -->
-        <section id="legal" class="hidden max-w-4xl mx-auto italic">
-            <div class="bg-slate-900 p-8 rounded-3xl border border-slate-800 text-[10px] uppercase font-bold text-slate-400 leading-relaxed text-justify shadow-2xl">
-                <div class="text-center mb-8 border-b border-slate-800 pb-6">
-                    <h2 class="text-xl font-black text-yellow-500 uppercase italic">REGULAMIN STRONY ZLECENIAELEKTRYCZNE.PL</h2>
-                    <p class="text-[9px] text-slate-300 mt-3 tracking-wide">
-                        Data obowiązywania: <span class="text-white">27.12.2026 r.</span> &nbsp;|&nbsp; Adres: <a href="https://zleceniaelektryczne.pl" target="_blank" rel="noopener noreferrer" class="text-yellow-500 underline">https://zleceniaelektryczne.pl</a>
-                    </p>
-                </div>
-
-                <div class="space-y-6">
-                    <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 1. Postanowienia ogólne</h3>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li>Niniejszy regulamin określa zasady korzystania ze strony internetowej ZleceniaElektryczne.pl, dostępnej pod adresem https://zleceniaelektryczne.pl.</li>
-                            <li>Właścicielem i administratorem strony jest Arkadiusz Kaczmarczyk, osoba fizyczna prowadząca stronę w celach hobbystycznych i informacyjnych.</li>
-                            <li>Kontakt z administratorem jest możliwy za pośrednictwem poczty elektronicznej: <a href="mailto:twojelektryk@hotmail.com" class="text-yellow-500 underline">twojelektryk@hotmail.com</a>.</li>
-                            <li>Strona ma charakter informacyjny i ogłoszeniowy. Jej celem jest umożliwienie publikowania oraz przeglądania ogłoszeń związanych z branżą elektryczną.</li>
-                            <li>Strona nie stanowi agencji zatrudnienia, pośrednika pracy, biura usług elektrycznych ani przedsiębiorstwa świadczącego usługi elektryczne.</li>
-                            <li>Administrator nie prowadzi za pośrednictwem strony działalności gospodarczej polegającej na świadczeniu usług elektrycznych ani nie jest stroną ustaleń zawieranych pomiędzy użytkownikami.</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 2. Zasady korzystania ze strony</h3>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li>Korzystanie ze strony jest bezpłatne.</li>
-                            <li>Użytkownik może przeglądać dostępne ogłoszenia bez konieczności zakładania konta.</li>
-                            <li>Publikowanie ogłoszeń odbywa się za pośrednictwem formularza dostępnego na stronie.</li>
-                            <li>Korzystając ze strony, użytkownik zobowiązuje się do przestrzegania niniejszego regulaminu oraz obowiązujących przepisów prawa.</li>
-                            <li>Użytkownik zobowiązuje się do korzystania ze strony w sposób zgodny z jej przeznaczeniem, bez naruszania praw innych osób.</li>
-                            <li>Zabronione jest wykorzystywanie strony do działań bezprawnych, oszukańczych, spamerskich lub mogących zakłócać jej prawidłowe funkcjonowanie.</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 3. Publikowanie ogłoszeń</h3>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li>Publikowanie ogłoszeń jest bezpłatne.</li>
-                            <li>
-                                Ogłoszenia mogą dotyczyć w szczególności:
-                                <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-300">
-                                    <li>zleceń i prac elektrycznych,</li>
-                                    <li>poszukiwania elektryków i pracowników,</li>
-                                    <li>oferowania współpracy,</li>
-                                    <li>usług i prac związanych z branżą elektryczną,</li>
-                                    <li>innych tematów związanych z tematyką strony.</li>
-                                </ul>
-                            </li>
-                            <li>Użytkownik odpowiada za prawdziwość, aktualność i zgodność z prawem informacji zamieszczonych w ogłoszeniu.</li>
-                            <li>Ogłoszenie nie może zawierać treści obraźliwych, bezprawnych, wprowadzających w błąd, naruszających prawa osób trzecich ani treści niezwiązanych z tematyką strony.</li>
-                            <li>Administrator może odmówić publikacji ogłoszenia, jeżeli jego treść narusza regulamin, przepisy prawa lub charakter strony.</li>
-                            <li>Administrator może dokonać niezbędnych zmian technicznych w ogłoszeniu, w szczególności poprawić formatowanie lub usunąć elementy zakłócające prawidłowe wyświetlanie.</li>
-                            <li>Administrator nie ma obowiązku publikowania każdego przesłanego ogłoszenia.</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 4. Dane kontaktowe w ogłoszeniu</h3>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li>Podanie numeru telefonu jest wymagane do publikacji ogłoszenia.</li>
-                            <li>Numer telefonu będzie publicznie widoczny na stronie i stanowi podstawowy sposób kontaktu z ogłoszeniodawcą.</li>
-                            <li>Użytkownik, przesyłając ogłoszenie, musi wyrazić zgodę na publikację podanego numeru telefonu poprzez zaznaczenie odpowiedniego pola w formularzu.</li>
-                            <li>Pole zgody nie może być zaznaczone domyślnie.</li>
-                            <li>Użytkownik odpowiada za prawidłowość podanego numeru telefonu oraz za posiadanie prawa do posługiwania się nim.</li>
-                            <li>Wycofanie zgody na publikację numeru telefonu może skutkować koniecznością ukrycia lub usunięcia ogłoszenia, jeżeli bez numeru telefonu nie może ono spełniać swojej funkcji.</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 5. Czas publikacji ogłoszeń</h3>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li>Standardowy czas publikacji ogłoszenia wynosi maksymalnie 30 dni.</li>
-                            <li>Po upływie tego okresu ogłoszenie może zostać usunięte lub ukryte.</li>
-                            <li>Administrator może usunąć ogłoszenie wcześniej, jeżeli jest nieaktualne, narusza regulamin lub przepisy prawa.</li>
-                            <li>Użytkownik może skontaktować się z administratorem z prośbą o usunięcie własnego ogłoszenia.</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 6. Uprawnienia administratora</h3>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li>Administrator zastrzega sobie prawo do odmowy publikacji, ukrycia, ograniczenia widoczności lub usunięcia ogłoszenia.</li>
-                            <li>
-                                Administrator może podjąć takie działania w szczególności w przypadku:
-                                <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-300">
-                                    <li>naruszenia regulaminu,</li>
-                                    <li>podejrzenia zamieszczenia informacji nieprawdziwych lub wprowadzających w błąd,</li>
-                                    <li>zamieszczenia treści bezprawnych,</li>
-                                    <li>zgłoszenia naruszenia praw osób trzecich,</li>
-                                    <li>zamieszczenia treści niezwiązanych z tematyką strony,</li>
-                                    <li>zagrożenia bezpieczeństwa strony lub jej użytkowników.</li>
-                                </ul>
-                            </li>
-                            <li>Administrator może również usunąć ogłoszenie bez podania przyczyny, z zastrzeżeniem obowiązujących przepisów prawa oraz obowiązków wynikających z przepisów dotyczących usług cyfrowych.</li>
-                            <li>Administrator może czasowo ograniczyć dostęp do strony lub jej funkcjonalności z przyczyn technicznych, organizacyjnych lub bezpieczeństwa.</li>
-                            <li>Administrator nie ma obowiązku utrzymywania konkretnego ogłoszenia przez cały okres jego dostępności, jeżeli zachodzą uzasadnione powody do jego usunięcia.</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 7. Odpowiedzialność za ogłoszenia i kontakty między użytkownikami</h3>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li>Użytkownik ponosi pełną odpowiedzialność za treść zamieszczonego przez siebie ogłoszenia.</li>
-                            <li>Administrator nie weryfikuje każdej informacji podanej w ogłoszeniach i nie gwarantuje ich prawdziwości, aktualności ani kompletności.</li>
-                            <li>Administrator nie gwarantuje kwalifikacji, uprawnień, doświadczenia ani rzetelności osób zamieszczających ogłoszenia.</li>
-                            <li>Administrator nie uczestniczy w negocjacjach, ustalaniu warunków współpracy ani zawieraniu umów pomiędzy użytkownikami.</li>
-                            <li>Wszelkie ustalenia, umowy, płatności i rozliczenia pomiędzy użytkownikami odbywają się bez udziału administratora i na odpowiedzialność zainteresowanych stron.</li>
-                            <li>Administrator nie odpowiada za niewykonanie lub nienależyte wykonanie umów zawartych pomiędzy użytkownikami.</li>
-                            <li>Użytkownicy powinni samodzielnie sprawdzić wiarygodność osób, z którymi nawiązują kontakt, oraz upewnić się, że posiadają one wymagane kwalifikacje i uprawnienia do wykonywania określonych prac.</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 8. Bezpieczeństwo i prawidłowe korzystanie ze strony</h3>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li>Zabronione jest podejmowanie działań mogących zakłócić działanie strony, w tym prób nieuprawnionego dostępu do jej zasobów.</li>
-                            <li>Zabronione jest wykorzystywanie formularzy do masowego przesyłania niezamówionych treści.</li>
-                            <li>Administrator może stosować rozwiązania techniczne mające na celu ochronę strony przed spamem, nadużyciami i nieuprawnionym dostępem.</li>
-                            <li>Administrator dokłada starań, aby strona działała prawidłowo, jednak nie gwarantuje jej nieprzerwanej dostępności.</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 9. Linki do zewnętrznych stron i usług</h3>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li>Na stronie mogą znajdować się odnośniki do zewnętrznych stron internetowych, serwisów i usług, w tym stron partnerów lub podmiotów zewnętrznych.</li>
-                            <li>Administrator nie jest właścicielem ani administratorem zewnętrznych stron, do których prowadzą zamieszczone odnośniki.</li>
-                            <li>Korzystanie z zewnętrznych usług odbywa się na zasadach określonych przez ich właścicieli.</li>
-                            <li>Administrator nie odpowiada za treści, działanie, bezpieczeństwo ani polityki prywatności zewnętrznych serwisów.</li>
-                            <li>Użytkownik powinien zapoznać się z regulaminem i polityką prywatności zewnętrznej strony przed skorzystaniem z jej usług.</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 10. Prawa autorskie</h3>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li>Elementy strony, w tym jej układ, grafika, teksty, nazwa i rozwiązania projektowe, mogą podlegać ochronie prawnej.</li>
-                            <li>Kopiowanie, rozpowszechnianie lub wykorzystywanie elementów strony w sposób naruszający prawa administratora lub osób trzecich jest zabronione.</li>
-                            <li>Użytkownik publikujący ogłoszenie oświadcza, że posiada prawo do zamieszczania jego treści, w tym wykorzystanych zdjęć, grafik i materiałów.</li>
-                            <li>Użytkownik nie może publikować materiałów naruszających prawa autorskie lub inne prawa osób trzecich.</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 11. Zmiany regulaminu</h3>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li>Administrator zastrzega sobie prawo do zmiany regulaminu.</li>
-                            <li>Zmiany mogą wynikać w szczególności ze zmian przepisów prawa, rozwoju strony, zmian technicznych lub organizacyjnych.</li>
-                            <li>Aktualna wersja regulaminu jest publikowana na stronie.</li>
-                            <li>Dalsze korzystanie ze strony po opublikowaniu zmian oznacza korzystanie z niej na zasadach aktualnego regulaminu, z uwzględnieniem przepisów prawa.</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-yellow-500 font-black text-xs mb-2">§ 12. Postanowienia końcowe</h3>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li>Regulamin obowiązuje od dnia 27.12.2026 r.</li>
-                            <li>W sprawach nieuregulowanych regulaminem zastosowanie mają właściwe przepisy prawa polskiego i prawa Unii Europejskiej.</li>
-                            <li>Jeżeli którekolwiek postanowienie regulaminu okaże się nieważne lub nieskuteczne, pozostałe postanowienia zachowują moc.</li>
-                            <li>W sprawach dotyczących funkcjonowania strony można kontaktować się z administratorem pod adresem: <a href="mailto:twojelektryk@hotmail.com" class="text-yellow-500 underline">twojelektryk@hotmail.com</a>.</li>
-                            <li>Administrator zastrzega sobie prawo do zakończenia prowadzenia strony w dowolnym czasie, z uwzględnieniem obowiązków wynikających z obowiązujących przepisów prawa.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- POLITYKA PRYWATNOŚCI -->
-                <div class="mt-12 pt-10 border-t border-slate-800">
-                    <div class="text-center mb-8">
-                        <h2 class="text-xl font-black text-yellow-500 uppercase italic">POLITYKA PRYWATNOŚCI ZLECENIAELEKTRYCZNE.PL</h2>
-                        <p class="text-[9px] text-slate-300 mt-2 tracking-wide">
-                            Data obowiązywania: <span class="text-white">27.12.2026 r.</span>
-                        </p>
-                    </div>
-
-                    <div class="space-y-6">
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 1. Administrator danych osobowych</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>Administratorem danych osobowych użytkowników strony ZleceniaElektryczne.pl jest Arkadiusz Kaczmarczyk, osoba fizyczna prowadząca stronę internetową w celach hobbystycznych i informacyjnych.</li>
-                                <li>Kontakt z administratorem jest możliwy za pośrednictwem poczty elektronicznej: <a href="mailto:twojelektryk@hotmail.com" class="text-yellow-500 underline">twojelektryk@hotmail.com</a>.</li>
-                                <li>Administrator dokłada starań, aby dane osobowe użytkowników były przetwarzane zgodnie z obowiązującymi przepisami prawa, w szczególności z rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679, czyli RODO.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 2. Zakres przetwarzanych danych</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>
-                                    W zależności od sposobu korzystania ze strony administrator może przetwarzać następujące dane:
-                                    <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-300">
-                                        <li>imię, nazwę lub pseudonim podany przez użytkownika,</li>
-                                        <li>numer telefonu,</li>
-                                        <li>adres poczty elektronicznej, jeżeli zostanie podany,</li>
-                                        <li>treść ogłoszenia,</li>
-                                        <li>inne informacje dobrowolnie zamieszczone przez użytkownika,</li>
-                                        <li>dane techniczne związane z korzystaniem ze strony, takie jak adres IP, informacje o przeglądarce, urządzeniu i systemie operacyjnym.</li>
-                                    </ul>
-                                </li>
-                                <li>Zakres danych zależy od informacji przekazanych przez użytkownika oraz od sposobu korzystania ze strony.</li>
-                                <li>Administrator nie wymaga podawania danych, które nie są potrzebne do korzystania z dostępnych funkcjonalności.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 3. Cele i podstawy prawne przetwarzania danych</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>
-                                    Dane osobowe mogą być przetwarzane w następujących celach:
-                                    <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-300">
-                                        <li>przyjmowania i publikowania ogłoszeń,</li>
-                                        <li>udostępniania danych kontaktowych ogłoszeniodawcy osobom odwiedzającym stronę,</li>
-                                        <li>obsługi zapytań kierowanych do administratora,</li>
-                                        <li>zapewnienia bezpieczeństwa i prawidłowego funkcjonowania strony,</li>
-                                        <li>ustalania, dochodzenia lub obrony przed ewentualnymi roszczeniami,</li>
-                                        <li>realizacji obowiązków wynikających z przepisów prawa.</li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    Podstawą prawną przetwarzania danych może być:
-                                    <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-300">
-                                        <li>zgoda użytkownika – art. 6 ust. 1 lit. a RODO,</li>
-                                        <li>niezbędność do podjęcia działań na żądanie osoby przed zawarciem umowy lub wykonania umowy, jeżeli taka podstawa ma zastosowanie – art. 6 ust. 1 lit. b RODO,</li>
-                                        <li>prawnie uzasadniony interes administratora, w szczególności zapewnienie bezpieczeństwa strony i obrona przed roszczeniami – art. 6 ust. 1 lit. f RODO,</li>
-                                        <li>obowiązek prawny – art. 6 ust. 1 lit. c RODO.</li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 4. Publikacja ogłoszeń i numeru telefonu</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>Do opublikowania ogłoszenia wymagane jest podanie numeru telefonu.</li>
-                                <li>Numer telefonu jest podstawowym sposobem kontaktu z osobą, która zamieściła ogłoszenie.</li>
-                                <li>Publikacja numeru telefonu następuje na podstawie zgody użytkownika wyrażonej poprzez zaznaczenie odpowiedniego pola w formularzu ogłoszeniowym.</li>
-                                <li>Numer telefonu jest publicznie dostępny dla wszystkich osób odwiedzających stronę.</li>
-                                <li>Zgoda na publikację numeru telefonu nie może być zaznaczona domyślnie.</li>
-                                <li>Użytkownik może wycofać zgodę, kontaktując się z administratorem pod adresem: <a href="mailto:twojelektryk@hotmail.com" class="text-yellow-500 underline">twojelektryk@hotmail.com</a>.</li>
-                                <li>Wycofanie zgody nie wpływa na zgodność z prawem przetwarzania, którego dokonano przed jej wycofaniem.</li>
-                                <li>W przypadku wycofania zgody administrator może ukryć lub usunąć ogłoszenie, jeżeli nie będzie możliwe dalsze jego publikowanie zgodnie z funkcją strony.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 5. Okres przechowywania danych</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>Dane zawarte w ogłoszeniu są przechowywane przez okres jego publikacji, który standardowo wynosi maksymalnie 30 dni.</li>
-                                <li>Po upływie okresu publikacji ogłoszenie może zostać usunięte lub ukryte.</li>
-                                <li>Dane mogą być przechowywane dłużej, jeżeli jest to niezbędne do ustalenia, dochodzenia lub obrony przed roszczeniami albo wynika z obowiązujących przepisów prawa.</li>
-                                <li>Dane przekazane w korespondencji elektronicznej są przechowywane przez okres niezbędny do obsługi sprawy, a następnie przez okres potrzebny do zabezpieczenia ewentualnych roszczeń.</li>
-                                <li>Dane przetwarzane na podstawie zgody są przetwarzane do czasu jej wycofania, chyba że istnieje inna podstawa prawna dalszego przetwarzania.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 6. Odbiorcy danych</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>
-                                    Dane osobowe mogą być przekazywane podmiotom, których usługi są niezbędne do prawidłowego funkcjonowania strony, w szczególności:
-                                    <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-300">
-                                        <li>dostawcy hostingu lub infrastruktury, w tym GitHub Pages,</li>
-                                        <li>dostawcy usług związanych z utrzymaniem domeny, w tym nazwa.pl,</li>
-                                        <li>dostawcy poczty elektronicznej,</li>
-                                        <li>dostawcom usług technicznych i zabezpieczających, jeżeli są wykorzystywani.</li>
-                                    </ul>
-                                </li>
-                                <li>Dane mogą być również udostępniane uprawnionym organom publicznym, jeżeli obowiązek taki wynika z przepisów prawa.</li>
-                                <li>Numer telefonu zamieszczony w ogłoszeniu jest udostępniany publicznie osobom odwiedzającym stronę na podstawie zgody użytkownika.</li>
-                                <li>Administrator nie sprzedaje danych osobowych użytkowników.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 7. Przekazywanie danych poza Europejski Obszar Gospodarczy</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>W związku z korzystaniem z usług dostawców zewnętrznych dane mogą być przetwarzane poza Europejskim Obszarem Gospodarczym.</li>
-                                <li>W szczególności może to dotyczyć usług dostarczanych przez podmioty mające siedzibę poza Europejskim Obszarem Gospodarczym.</li>
-                                <li>W takim przypadku przekazywanie danych powinno odbywać się na zasadach określonych w RODO, z zastosowaniem odpowiednich mechanizmów prawnych, jeżeli są wymagane.</li>
-                                <li>Szczegółowe informacje dotyczące przetwarzania danych przez dostawców znajdują się w ich własnych politykach prywatności.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 8. Prawa użytkownika</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>
-                                    Każdej osobie, której dane dotyczą, przysługują prawa wynikające z RODO, w zakresie przewidzianym przepisami prawa:
-                                    <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-300">
-                                        <li>prawo dostępu do danych,</li>
-                                        <li>prawo do uzyskania kopii danych,</li>
-                                        <li>prawo do sprostowania danych,</li>
-                                        <li>prawo do usunięcia danych,</li>
-                                        <li>prawo do ograniczenia przetwarzania,</li>
-                                        <li>prawo do przenoszenia danych, jeżeli ma zastosowanie,</li>
-                                        <li>prawo do wniesienia sprzeciwu wobec przetwarzania, jeżeli podstawą jest prawnie uzasadniony interes,</li>
-                                        <li>prawo do wycofania zgody w dowolnym momencie, jeżeli dane są przetwarzane na jej podstawie.</li>
-                                    </ul>
-                                </li>
-                                <li>W celu skorzystania z przysługujących praw należy skontaktować się z administratorem pod adresem: <a href="mailto:twojelektryk@hotmail.com" class="text-yellow-500 underline">twojelektryk@hotmail.com</a>.</li>
-                                <li>Administrator udzieli odpowiedzi na żądanie w terminach określonych w RODO.</li>
-                                <li>Realizacja niektórych praw może podlegać ograniczeniom wynikającym z obowiązujących przepisów prawa.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 9. Prawo wniesienia skargi</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>Jeżeli użytkownik uzna, że jego dane osobowe są przetwarzane niezgodnie z przepisami RODO, ma prawo złożyć skargę do właściwego organu nadzorczego.</li>
-                                <li>W Polsce organem nadzorczym jest Prezes Urzędu Ochrony Danych Osobowych.</li>
-                                <li>Szczegółowe informacje dotyczące składania skarg dostępne są na stronie internetowej Urzędu Ochrony Danych Osobowych: <a href="https://uodo.gov.pl" target="_blank" rel="noopener noreferrer" class="text-yellow-500 underline">https://uodo.gov.pl</a>.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 10. Pliki cookies i pamięć przeglądarki</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>Strona może wykorzystywać pliki cookies lub podobne technologie, jeżeli są one niezbędne do jej prawidłowego działania.</li>
-                                <li>Pliki cookies mogą być wykorzystywane w szczególności do zapamiętywania ustawień użytkownika, zapewnienia bezpieczeństwa oraz prawidłowego wyświetlania strony.</li>
-                                <li>Strona może również wykorzystywać mechanizmy pamięci przeglądarki, takie jak localStorage, jeżeli wymagają tego jej funkcjonalności.</li>
-                                <li>Jeżeli na stronie zostaną wdrożone dodatkowe pliki cookies lub narzędzia wymagające zgody użytkownika, odpowiednie zgody będą uzyskiwane zgodnie z obowiązującymi przepisami.</li>
-                                <li>Użytkownik może zarządzać plikami cookies za pomocą ustawień swojej przeglądarki internetowej.</li>
-                                <li>Wyłączenie niektórych plików cookies może wpłynąć na działanie wybranych funkcjonalności strony.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 11. Narzędzia analityczne i statystyczne</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>Strona nie deklaruje korzystania z Google Analytics ani innych zewnętrznych narzędzi analitycznych, o ile nie zostaną one wdrożone w przyszłości.</li>
-                                <li>W przypadku wdrożenia takich narzędzi polityka prywatności zostanie odpowiednio zaktualizowana.</li>
-                                <li>Jeżeli korzystanie z danego narzędzia będzie wymagało zgody użytkownika, zgoda zostanie uzyskana przed rozpoczęciem odpowiedniego przetwarzania.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 12. Bezpieczeństwo danych</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>Administrator podejmuje odpowiednie działania techniczne i organizacyjne mające na celu ochronę danych osobowych.</li>
-                                <li>Działania te mają na celu ograniczenie ryzyka nieuprawnionego dostępu, utraty, zniszczenia lub nieuprawnionego ujawnienia danych.</li>
-                                <li>Administrator nie może jednak zagwarantować całkowitego bezpieczeństwa transmisji danych przez Internet.</li>
-                                <li>Użytkownik powinien unikać zamieszczania w ogłoszeniach informacji, które nie są konieczne do nawiązania kontaktu lub realizacji celu ogłoszenia.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 13. Linki do zewnętrznych stron</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>Strona może zawierać odnośniki do zewnętrznych serwisów i usług.</li>
-                                <li>Po przejściu na zewnętrzną stronę użytkownik podlega zasadom prywatności określonym przez jej administratora.</li>
-                                <li>Administrator ZleceniaElektryczne.pl nie odpowiada za sposób przetwarzania danych przez zewnętrzne serwisy.</li>
-                                <li>Użytkownik powinien zapoznać się z polityką prywatności danego serwisu przed skorzystaniem z jego usług.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 14. Dobrowolne wsparcie projektu</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>Strona może umożliwiać użytkownikom dobrowolne wsparcie jej utrzymania i rozwoju.</li>
-                                <li>Wsparcie ma charakter dobrowolny i nie jest warunkiem korzystania ze strony ani publikowania ogłoszeń.</li>
-                                <li>Jeżeli wsparcie jest realizowane za pośrednictwem zewnętrznego operatora płatności lub platformy zbiórkowej, dane przekazane w związku z taką operacją mogą być przetwarzane przez ten podmiot na zasadach określonych w jego dokumentach.</li>
-                                <li>Administrator nie odpowiada za niezależne zasady przetwarzania danych przez zewnętrznych operatorów.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 class="text-yellow-500 font-black text-xs mb-2">§ 15. Zmiany polityki prywatności</h3>
-                            <ul class="list-disc pl-4 space-y-1">
-                                <li>Administrator zastrzega sobie prawo do aktualizacji niniejszej polityki prywatności.</li>
-                                <li>Zmiany mogą wynikać w szczególności ze zmian przepisów prawa, rozwoju strony, zmian technicznych lub organizacyjnych oraz sposobów przetwarzania danych.</li>
-                                <li>Aktualna wersja polityki prywatności będzie publikowana na stronie ZleceniaElektryczne.pl.</li>
-                                <li>Polityka prywatności obowiązuje od dnia 27.12.2026 r.</li>
-                            </ul>
-                        </div>
-
-                        <div class="p-4 bg-slate-950/80 border border-slate-800 rounded-2xl text-slate-300 space-y-1">
-                            <p class="text-yellow-500 font-black">Administrator danych osobowych:</p>
-                            <p>Arkadiusz Kaczmarczyk</p>
-                            <p>E-mail: <a href="mailto:twojelektryk@hotmail.com" class="text-yellow-500 underline">twojelektryk@hotmail.com</a></p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-8 text-center">
-                    <button onclick="showPage('home')" class="bg-yellow-500 text-slate-900 px-10 py-3 rounded-xl font-black uppercase text-[10px] transition hover:bg-yellow-400 shadow-lg">Rozumiem i akceptuję - Wróć do giełdy</button>
+            <div class="space-y-4">
+                <h2 class="text-xl md:text-2xl font-black uppercase italic text-white">
+                    4. Zawody najtrudniejsze do <span class="text-green-400">zastąpienia</span>
+                </h2>
+                <div class="overflow-x-auto bg-slate-950/60 border border-slate-800 rounded-2xl">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-800/80 text-xs uppercase text-slate-300">
+                            <tr>
+                                <th class="px-4 py-3 font-black">Zawód</th>
+                                <th class="px-4 py-3 font-black">Odporność na AI</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800">
+                            <tr><td class="px-4 py-2.5 font-bold text-white">Elektryk</td><td class="px-4 py-2.5 font-bold text-green-400">Bardzo wysoka</td></tr>
+                            <tr><td class="px-4 py-2.5">Hydraulik</td><td class="px-4 py-2.5 font-bold text-green-400">Bardzo wysoka</td></tr>
+                            <tr><td class="px-4 py-2.5">Mechanik samochodowy</td><td class="px-4 py-2.5 font-bold text-green-400">Bardzo wysoka</td></tr>
+                            <tr><td class="px-4 py-2.5">Automatyk przemysłowy</td><td class="px-4 py-2.5 font-bold text-blue-400">Wysoka</td></tr>
+                            <tr><td class="px-4 py-2.5">Elektromechanik</td><td class="px-4 py-2.5 font-bold text-green-400">Bardzo wysoka</td></tr>
+                            <tr><td class="px-4 py-2.5">Pielęgniarz</td><td class="px-4 py-2.5 font-bold text-blue-400">Wysoka</td></tr>
+                            <tr><td class="px-4 py-2.5">Fizjoterapeuta</td><td class="px-4 py-2.5 font-bold text-blue-400">Wysoka</td></tr>
+                            <tr><td class="px-4 py-2.5">Opiekun osób starszych</td><td class="px-4 py-2.5 font-bold text-green-400">Bardzo wysoka</td></tr>
+                            <tr><td class="px-4 py-2.5">Chirurg</td><td class="px-4 py-2.5 font-bold text-blue-400">Wysoka</td></tr>
+                            <tr><td class="px-4 py-2.5">Serwisant urządzeń</td><td class="px-4 py-2.5 font-bold text-blue-400">Wysoka</td></tr>
+                            <tr><td class="px-4 py-2.5">Monter instalacji</td><td class="px-4 py-2.5 font-bold text-green-400">Bardzo wysoka</td></tr>
+                            <tr><td class="px-4 py-2.5">Psycholog</td><td class="px-4 py-2.5 font-bold text-blue-400">Wysoka</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
-        </section>
+
+            <div class="bg-green-950/30 border border-green-500/40 rounded-2xl p-6 space-y-3">
+                <h2 class="text-xl font-black uppercase italic text-green-400">
+                    5. Co z elektrykami?
+                </h2>
+                <p class="text-sm text-slate-200 leading-relaxed">
+                    Elektrycy są stosunkowo bezpieczni, ponieważ AI nie jest w stanie samodzielnie pojechać do klienta, ocenić stanu starej instalacji, znaleźć fizycznej przyczyny awarii i wykonać naprawy.
+                </p>
+                <p class="text-sm text-slate-200 leading-relaxed">
+                    Co więcej, rozwój AI, centrów danych, energetyki i automatyki może zwiększyć zapotrzebowanie na wykwalifikowanych elektryków. Światowe Forum Ekonomiczne również wskazuje zawody związane z energetyką i pracami technicznymi jako obszary potencjalnego wzrostu zatrudnienia.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-xl md:text-2xl font-black uppercase italic text-white">
+                    6. Kiedy nastąpi największa rewolucja?
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 space-y-2">
+                        <div class="text-yellow-500 font-black text-lg">2027–2030</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Automatyzacja biur, obsługi klienta, księgowości i tworzenia treści.</p>
+                    </div>
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 space-y-2">
+                        <div class="text-orange-400 font-black text-lg">2030–2035</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Większa robotyzacja magazynów, fabryk, handlu i transportu.</p>
+                    </div>
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 space-y-2">
+                        <div class="text-red-400 font-black text-lg">2035–2040</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Możliwe dalsze zastępowanie pracowników przez autonomiczne systemy i roboty.</p>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 italic">To scenariusz przewidywanego rozwoju, a nie pewna prognoza.</p>
+            </div>
+
+            <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <h2 class="text-xl font-black uppercase italic text-white">
+                    7. Największy problem społeczny
+                </h2>
+                <p class="text-sm text-slate-300">Problemem może okazać się nie samo znikanie zawodów, lecz to, że:</p>
+                <ul class="space-y-1.5 text-sm text-slate-200 list-disc list-inside">
+                    <li>jedna osoba będzie wykonywać pracę kilku osób,</li>
+                    <li>młodym ludziom będzie trudniej zdobyć pierwszą pracę,</li>
+                    <li>część pracowników będzie zmuszona do przekwalifikowania,</li>
+                    <li>przedsiębiorstwa będą mogły ograniczać koszty zatrudnienia,</li>
+                    <li>wzrośnie znaczenie zawodów technicznych i fizycznych.</li>
+                </ul>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Paradoks przyszłości może polegać na tym, że człowiek po kilku latach studiów będzie miał większy problem ze znalezieniem pracy niż dobry elektryk, hydraulik czy mechanik. Nie można jednak zakładać, że AI wyłącznie odbierze pracę — będzie również tworzyć nowe zawody, których dzisiaj jeszcze nie znamy.
+                </p>
+            </div>
+
+            <div class="border-t border-slate-800 pt-6 space-y-3">
+                <h2 class="text-sm font-black uppercase tracking-wider text-yellow-500">Źródła ekspertyzy</h2>
+                <ul class="space-y-2 text-xs text-slate-300">
+                    <li>• <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">Międzynarodowa Organizacja Pracy – ILO</a></li>
+                    <li>• <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2027" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">Światowe Forum Ekonomiczne – przyszłość zawodów</a></li>
+                    <li>• <a href="https://pubmed.ncbi.nlm.nih.gov/41480022/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">Badanie naukowe dotyczące wpływu AI na radiologów</a></li>
+                </ul>
+                <p class="text-sm font-bold text-slate-200 pt-2">
+                    Najbardziej zagrożona jest dziś praca, którą można w całości wykonywać przed komputerem. Zawody wymagające fizycznej obecności, doświadczenia praktycznego i odpowiedzialności za bezpieczeństwo człowieka są znacznie trudniejsze do zastąpienia.
+                </p>
+            </div>
+        </article>
     </main>
 
-    <!-- NOWOCZESNA SEKCJA WSPARCIA (POMAGAM.PL) -->
-    <section class="container mx-auto px-4 pb-12 max-w-2xl italic">
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950/40 border border-yellow-500/40 p-6 sm:p-8 shadow-[0_0_30px_rgba(234,179,8,0.12)]">
-            <div class="absolute -right-10 -top-10 w-36 h-36 bg-yellow-500/10 rounded-full blur-2xl pointer-events-none"></div>
-
-            <div class="flex flex-col sm:flex-row items-center gap-6 relative z-10">
-                <div class="w-16 h-16 rounded-2xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(234,179,8,0.2)]">
-                    <i class="fa fa-bolt text-3xl text-yellow-500 animate-pulse"></i>
-                </div>
-
-                <div class="text-center sm:text-left flex-1">
-                    <div class="inline-flex items-center gap-2 bg-yellow-500/10 border border-yellow-500/30 px-2.5 py-0.5 rounded-full mb-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-500 animate-ping"></span>
-                        <span class="text-[9px] font-black uppercase text-yellow-500 tracking-wider">Darmowa Giełda • Zero Prowizji</span>
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-black uppercase text-white tracking-tight mb-2">
-                        Podoba Ci się ta strona? Dorzuć cegiełkę!
-                    </h3>
-                    <p class="text-slate-400 text-xs leading-relaxed">
-                        Portal jest tworzony prywatnie i pozostaje w 100% darmowy dla fachowców oraz klientów. Jeśli znalazłeś tu zlecenie lub kontakt, możesz wesprzeć dowolną kwotą utrzymanie serwera i rozwój strony.
-                    </p>
-                </div>
-            </div>
-
-            <div class="mt-6 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
-                <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-[9px] font-black uppercase text-slate-400">
-                    <span class="bg-slate-950/80 border border-slate-800 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
-                        <i class="fa fa-server text-yellow-500"></i> Hosting & Domena
-                    </span>
-                    <span class="bg-slate-950/80 border border-slate-800 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
-                        <i class="fa fa-tools text-blue-400"></i> Rozwój Giełdy
-                    </span>
-                </div>
-
-                <a href="https://pomagam.pl/7n4cwe" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center bg-yellow-500 hover:bg-yellow-400 text-slate-950 px-7 py-3.5 rounded-xl font-black uppercase text-xs transition shadow-[0_0_20px_rgba(234,179,8,0.3)] hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 shrink-0">
-                    <i class="fa fa-heart text-red-600"></i>
-                    <span>Wesprzyj na Pomagam.pl</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <footer class="bg-slate-900 border-t border-slate-800 py-10">
-        <div class="container mx-auto px-4 text-center italic">
-            <p class="text-yellow-500 font-black uppercase italic tracking-widest">Zlecenia Elektryczne</p>
-            <div class="flex flex-wrap justify-center gap-6 mt-6 text-[10px] font-black uppercase text-slate-500">
-                <button onclick="showPage('legal')" class="hover:text-white transition underline">Regulamin</button>
-                <button onclick="showPage('legal')" class="hover:text-white transition underline">Polityka Prywatności</button>
-                <button onclick="showPage('prices')" class="hover:text-white transition underline">Cennik</button>
-                <button onclick="showPage('game')" class="text-yellow-400 hover:text-white transition underline">Gra</button>
-                <button onclick="showPage('contact')" class="hover:text-white transition underline">Kontakt</button>
-            </div>
-            <p class="mt-8 text-[12px] text-slate-700 uppercase">Bezpłatna Giełda Zleceń Elektrycznych</p>
-        </div>
+    <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-400">
+        Autor: <strong class="text-white">Arkadiusz Kaczmarczyk</strong> • ZleceniaElektryczne.pl • Grafika wygenerowana przez AI
     </footer>
-
-    <!-- BANER COOKIES / LOCALSTORAGE -->
-    <div id="cookie-bar" class="fixed bottom-0 left-0 w-full bg-slate-900 border-t border-yellow-500/50 p-5 z-[100] hidden italic shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
-        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="space-y-1">
-                <p class="text-[11px] text-white uppercase font-black italic">Informacja o prywatności</p>
-                <p class="text-[9px] text-slate-400 uppercase font-bold leading-relaxed text-justify md:text-left max-w-3xl">
-                    Używamy wyłącznie niezbędnego przechowywania lokalnego (localStorage), aby zapamiętać Twój wybór.
-                    <span class="text-slate-300">Nie śledzimy Cię w celach reklamowych, a mapa Google Maps ładuje się dopiero po kliknięciu.</span>
-                    Szczegóły: <button onclick="showPage('legal')" class="text-yellow-500 underline hover:text-yellow-400">Regulamin i Polityka Prywatności</button>.
-                </p>
-            </div>
-            <button onclick="acceptCookies()" class="bg-yellow-500 text-slate-900 px-8 py-3 rounded-xl font-black uppercase text-[10px] hover:bg-yellow-400 transition-all shadow-[0_0_15px_rgba(234,179,8,0.4)] shrink-0 active:scale-95">
-                Rozumiem i akceptuję
-            </button>
-        </div>
-    </div>
-
-    <!-- SKRYPTY JAVASCRIPT -->
-    <script>
-        function showPage(id) {
-            try {
-                const pages = ['home', 'add', 'prices', 'contact', 'legal', 'article-news', 'game'];
-                pages.forEach(p => {
-                    const el = document.getElementById(p);
-                    if (el) el.classList.add('hidden');
-                });
-
-                const target = document.getElementById(id);
-                if (target) target.classList.remove('hidden');
-
-                if (id === 'game') {
-                    const iframe = document.getElementById('game-iframe');
-                    if (iframe && !iframe.src && iframe.dataset.src) {
-                        iframe.src = iframe.dataset.src;
-                    }
-                }
-
-                const mapSec = document.getElementById('map-section');
-                if (mapSec) {
-                    if (id === 'home') {
-                        mapSec.classList.remove('hidden');
-                    } else {
-                        mapSec.classList.add('hidden');
-                    }
-                }
-                window.scrollTo(0, 0);
-            } catch (err) {
-                console.error('Navigation error:', err);
-            }
-        }
-
-        function loadGoogleMap() {
-            try {
-                const placeholder = document.getElementById('map-consent-placeholder');
-                const iframe = document.getElementById('gmaps-iframe');
-                if (iframe && iframe.dataset.src) {
-                    iframe.src = iframe.dataset.src;
-                    iframe.classList.remove('hidden');
-                }
-                if (placeholder) {
-                    placeholder.classList.add('hidden');
-                }
-            } catch (err) {
-                console.error('Map load error:', err);
-            }
-        }
-
-        function unlockContact(id, phone) {
-            try {
-                const box = document.getElementById('box-' + id);
-                if (box) {
-                    box.innerHTML = `
-                        <div class="border-t border-slate-800 pt-4 animate-fade-in">
-                            <a href="tel:+48${phone.replace(/\s/g, '')}" class="block w-full bg-blue-600 hover:bg-blue-500 text-white text-center py-4 rounded-xl font-black text-xl italic transition shadow-[0_0_20px_rgba(37,99,235,0.4)]">
-                                <i class="fa fa-phone-alt mr-2"></i> ${phone}
-                            </a>
-                        </div>
-                    `;
-                }
-            } catch (err) {
-                console.error('Unlock contact error:', err);
-            }
-        }
-
-        function checkCookies() {
-            try {
-                if (!localStorage.getItem('cookiesAccepted_v1')) {
-                    const cb = document.getElementById('cookie-bar');
-                    if (cb) cb.classList.remove('hidden');
-                }
-            } catch (err) {
-                console.error('Storage read error:', err);
-            }
-        }
-
-        function acceptCookies() {
-            try {
-                localStorage.setItem('cookiesAccepted_v1', 'true');
-                const cb = document.getElementById('cookie-bar');
-                if (cb) cb.classList.add('hidden');
-            } catch (err) {
-                console.error('Storage write error:', err);
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', checkCookies);
-    </script>
 </body>
 </html>
