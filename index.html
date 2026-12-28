@@ -57,6 +57,40 @@
         .o-desc { font-size: 8px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
         .neon-blue { border: 1px solid #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); transition: all 0.4s; }
         .neon-blue:hover { box-shadow: 0 0 30px #3b82f6; border-color: #60a5fa; transform: translateY(-3px); }
+
+        /* Neonowe przyciski miast i podświetlenie ogłoszenia */
+        .city-pill {
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .city-pill:hover {
+            border-color: #eab308;
+            color: #facc15;
+            box-shadow: 0 0 14px rgba(234, 179, 8, 0.45);
+            transform: translateY(-1px);
+        }
+        .city-pill.active-city {
+            background-color: #eab308;
+            color: #0f172a;
+            border-color: #facc15;
+            box-shadow: 0 0 18px rgba(234, 179, 8, 0.75);
+        }
+        @keyframes neonHighlight {
+            0%, 100% {
+                box-shadow: 0 0 18px rgba(234, 179, 8, 0.55), inset 0 0 10px rgba(234, 179, 8, 0.15);
+                border-color: #eab308;
+            }
+            50% {
+                box-shadow: 0 0 36px rgba(250, 204, 21, 0.95), 0 0 60px rgba(234, 179, 8, 0.4), inset 0 0 16px rgba(234, 179, 8, 0.25);
+                border-color: #fef08a;
+            }
+        }
+        .city-highlight {
+            animation: neonHighlight 1s ease-in-out 2;
+            border-color: #eab308 !important;
+            transform: scale(1.015);
+            scroll-margin-top: 110px;
+        }
     </style>
 </head>
 <body>
@@ -121,13 +155,17 @@
 
         <!-- SEKCJA: HOME -->
         <section id="home">
+            <!-- KLIKALNE NEONOWE MIASTA -->
             <div class="flex flex-wrap gap-2 mb-8 justify-center">
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Warszawa</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Katowice</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Wrocław</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Kraków</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Poznań</span>
+                <button type="button" onclick="scrollToCity('warszawa', this)" class="city-pill bg-slate-800 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Warszawa</button>
+                <button type="button" onclick="scrollToCity('katowice', this)" class="city-pill bg-slate-800 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Katowice</button>
+                <button type="button" onclick="scrollToCity('wroclaw', this)" class="city-pill bg-slate-800 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Wrocław</button>
+                <button type="button" onclick="scrollToCity('krakow', this)" class="city-pill bg-slate-800 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Kraków</button>
+                <button type="button" onclick="scrollToCity('poznan', this)" class="city-pill bg-slate-800 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase italic border border-slate-700">Poznań</button>
             </div>
+
+            <!-- Powiadomienie dla miasta bez ogłoszeń -->
+            <div id="city-notice" class="hidden max-w-md mx-auto mb-6 text-center bg-slate-900 border border-yellow-500/40 text-yellow-400 text-[10px] font-black uppercase italic py-2.5 px-4 rounded-xl shadow-[0_0_15px_rgba(234,179,8,0.2)]"></div>
 
             <!-- SEKCJA ZLECENIA (KLIENT ZLECA) -->
             <div class="max-w-2xl mx-auto mb-10 space-y-4">
@@ -136,7 +174,7 @@
                     <div class="h-[1px] bg-slate-800 flex-grow"></div>
                 </div>
 
-                <div class="card-glow p-6 rounded-2xl border border-slate-800">
+                <div data-city="wroclaw" class="ad-card card-glow p-6 rounded-2xl border border-slate-800 transition-all duration-300">
                     <div class="flex justify-between items-center mb-4">
                         <span class="text-yellow-500 font-black italic text-xs uppercase tracking-tighter">Zlecenie #VZ-883</span>
                         <span class="text-slate-500 text-[9px] font-bold uppercase tracking-widest">BEZPŁATNE</span>
@@ -153,7 +191,7 @@
                 </div>
 
                 <!-- POZOSTAŁE OGŁOSZENIA -->
-                <div class="card-glow-green p-6 rounded-2xl border border-slate-800">
+                <div data-city="warszawa,katowice,wroclaw" class="ad-card card-glow-green p-6 rounded-2xl border border-slate-800 transition-all duration-300">
                     <div class="flex justify-between items-center mb-4">
                         <span class="bg-green-500/20 text-green-400 text-[9px] font-black uppercase px-2 py-1 rounded border border-green-500/30 italic">
                             PRZYJMĘ ZLECENIA / PODWYKONAWSTWO
@@ -188,7 +226,7 @@
                     <div class="h-[1px] bg-slate-800 flex-grow"></div>
                 </div>
 
-                <div class="neon-blue p-6 rounded-2xl bg-slate-900">
+                <div data-city="warszawa" class="ad-card neon-blue p-6 rounded-2xl bg-slate-900 transition-all duration-300">
                     <div class="flex justify-between items-center mb-4">
                         <span class="bg-blue-500/20 text-blue-400 text-[9px] font-black uppercase px-2 py-1 rounded border border-blue-500/30 italic">
                             SZUKAM STAŁEJ PRACY / SERWIS
@@ -300,6 +338,75 @@
                             <a href="tel:+48790647236" class="bg-blue-600 text-white text-[10px] font-black py-2 px-6 rounded-lg uppercase hover:bg-blue-500 transition shadow-[0_0_15px_rgba(37,99,235,0.4)]">
                                 <i class="fa fa-phone-alt mr-1"></i> 790 647 236
                             </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEKCJA: 4 FILMY O ELEKTRYCE (WKRÓTCE) -->
+            <section class="container mx-auto px-4 py-8">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="h-[1px] bg-slate-800 flex-grow"></div>
+                    <h3 class="text-xs font-black uppercase italic text-yellow-500 tracking-[0.25em]">
+                        <i class="fa fa-play-circle mr-1.5"></i> Filmy o Elektryce
+                    </h3>
+                    <div class="h-[1px] bg-slate-800 flex-grow"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
+                    <!-- Film 1 -->
+                    <div class="card-glow rounded-2xl overflow-hidden flex flex-col justify-between">
+                        <div class="relative h-36 bg-gradient-to-br from-slate-900 via-slate-800 to-yellow-950/40 flex items-center justify-center border-b border-slate-800">
+                            <div class="w-12 h-12 rounded-full bg-yellow-500/15 border border-yellow-500/50 flex items-center justify-center shadow-[0_0_20px_rgba(234,179,8,0.25)]">
+                                <i class="fa fa-play text-yellow-400 ml-0.5"></i>
+                            </div>
+                            <span class="absolute top-2.5 right-2.5 bg-yellow-500 text-slate-950 text-[8px] font-black uppercase px-2 py-0.5 rounded italic">Wkrótce</span>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xs font-black uppercase italic text-white mb-1">Montaż i opis rozdzielnicy</h4>
+                            <p class="text-[10px] text-slate-400 leading-relaxed">Praktyczny poradnik krok po kroku – dobór zabezpieczeń i estetyka połączeń.</p>
+                        </div>
+                    </div>
+
+                    <!-- Film 2 -->
+                    <div class="card-glow rounded-2xl overflow-hidden flex flex-col justify-between">
+                        <div class="relative h-36 bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950/40 flex items-center justify-center border-b border-slate-800">
+                            <div class="w-12 h-12 rounded-full bg-blue-500/15 border border-blue-500/50 flex items-center justify-center shadow-[0_0_20px_rgba(59,130,246,0.25)]">
+                                <i class="fa fa-play text-blue-400 ml-0.5"></i>
+                            </div>
+                            <span class="absolute top-2.5 right-2.5 bg-yellow-500 text-slate-950 text-[8px] font-black uppercase px-2 py-0.5 rounded italic">Wkrótce</span>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xs font-black uppercase italic text-white mb-1">Diagnoza awarii różnicówki</h4>
+                            <p class="text-[10px] text-slate-400 leading-relaxed">Jak szybko namierzyć przyczynę wybijania RCD w domowej instalacji.</p>
+                        </div>
+                    </div>
+
+                    <!-- Film 3 -->
+                    <div class="card-glow rounded-2xl overflow-hidden flex flex-col justify-between">
+                        <div class="relative h-36 bg-gradient-to-br from-slate-900 via-slate-800 to-green-950/40 flex items-center justify-center border-b border-slate-800">
+                            <div class="w-12 h-12 rounded-full bg-green-500/15 border border-green-500/50 flex items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.25)]">
+                                <i class="fa fa-play text-green-400 ml-0.5"></i>
+                            </div>
+                            <span class="absolute top-2.5 right-2.5 bg-yellow-500 text-slate-950 text-[8px] font-black uppercase px-2 py-0.5 rounded italic">Wkrótce</span>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xs font-black uppercase italic text-white mb-1">Pomiary elektryczne SEP</h4>
+                            <p class="text-[10px] text-slate-400 leading-relaxed">Najważniejsze zasady bezpieczeństwa i sprawdzania pętli zwarcia oraz izolacji.</p>
+                        </div>
+                    </div>
+
+                    <!-- Film 4 -->
+                    <div class="card-glow rounded-2xl overflow-hidden flex flex-col justify-between">
+                        <div class="relative h-36 bg-gradient-to-br from-slate-900 via-slate-800 to-purple-950/40 flex items-center justify-center border-b border-slate-800">
+                            <div class="w-12 h-12 rounded-full bg-purple-500/15 border border-purple-500/50 flex items-center justify-center shadow-[0_0_20px_rgba(168,85,247,0.25)]">
+                                <i class="fa fa-play text-purple-400 ml-0.5"></i>
+                            </div>
+                            <span class="absolute top-2.5 right-2.5 bg-yellow-500 text-slate-950 text-[8px] font-black uppercase px-2 py-0.5 rounded italic">Wkrótce</span>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-xs font-black uppercase italic text-white mb-1">Narzędzia elektryka w praktyce</h4>
+                            <p class="text-[10px] text-slate-400 leading-relaxed">Co warto mieć w torbie na start – sprawdzone mierniki i wkrętaki izolowane.</p>
                         </div>
                     </div>
                 </div>
@@ -951,6 +1058,42 @@
 
     <!-- SKRYPTY JAVASCRIPT -->
     <script>
+        function scrollToCity(city, btnEl) {
+            try {
+                // Aktywny neon na klikniętym przycisku miasta
+                document.querySelectorAll('.city-pill').forEach(p => p.classList.remove('active-city'));
+                if (btnEl) btnEl.classList.add('active-city');
+
+                // Usuń poprzednie podświetlenia z ogłoszeń
+                document.querySelectorAll('.ad-card').forEach(card => card.classList.remove('city-highlight'));
+
+                const notice = document.getElementById('city-notice');
+                if (notice) notice.classList.add('hidden');
+
+                // Znajdź pasujące ogłoszenia
+                const matches = Array.from(document.querySelectorAll('.ad-card')).filter(card => {
+                    const cities = (card.getAttribute('data-city') || '').split(',').map(c => c.trim());
+                    return cities.includes(city);
+                });
+
+                if (matches.length > 0) {
+                    // Płynny zjazd do pierwszego pasującego ogłoszenia i neonowe podświetlenie wszystkich pasujących
+                    matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    matches.forEach(card => {
+                        void card.offsetWidth; // restart animacji
+                        card.classList.add('city-highlight');
+                        setTimeout(() => card.classList.remove('city-highlight'), 2400);
+                    });
+                } else if (notice) {
+                    const cityName = btnEl ? btnEl.textContent.trim() : city;
+                    notice.textContent = `Brak aktualnych ogłoszeń dla miasta: ${cityName} – wkrótce pojawią się nowe!`;
+                    notice.classList.remove('hidden');
+                }
+            } catch (err) {
+                console.error('City scroll error:', err);
+            }
+        }
+
         function showPage(id) {
             try {
                 const pages = ['home', 'add', 'prices', 'contact', 'legal', 'article-news', 'game'];
