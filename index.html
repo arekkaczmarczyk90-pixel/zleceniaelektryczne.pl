@@ -58,6 +58,61 @@
         .neon-blue { border: 1px solid #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); transition: all 0.4s; }
         .neon-blue:hover { box-shadow: 0 0 30px #3b82f6; border-color: #60a5fa; transform: translateY(-3px); }
 
+        /* Neonowy licznik 30 dni i zgłoszenie naruszenia */
+        .ad-meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .neon-timer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 9px;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-style: italic;
+            letter-spacing: 0.04em;
+            color: #fef08a;
+            background: rgba(234, 179, 8, 0.1);
+            border: 1px solid rgba(250, 204, 21, 0.55);
+            border-radius: 9999px;
+            padding: 4px 10px;
+            box-shadow: 0 0 12px rgba(234, 179, 8, 0.35), inset 0 0 8px rgba(234, 179, 8, 0.15);
+            transition: all 0.25s ease;
+        }
+        .neon-timer-badge:hover {
+            box-shadow: 0 0 18px rgba(250, 204, 21, 0.7), inset 0 0 10px rgba(234, 179, 8, 0.25);
+        }
+        .neon-report-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 9px;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-style: italic;
+            letter-spacing: 0.04em;
+            color: #fda4af;
+            background: rgba(244, 63, 94, 0.08);
+            border: 1px solid rgba(251, 113, 133, 0.45);
+            border-radius: 9999px;
+            padding: 4px 10px;
+            box-shadow: 0 0 10px rgba(244, 63, 94, 0.25);
+            transition: all 0.25s ease;
+        }
+        .neon-report-link:hover {
+            color: #ffffff;
+            background: rgba(244, 63, 94, 0.22);
+            border-color: #fb7185;
+            box-shadow: 0 0 18px rgba(244, 63, 94, 0.7);
+        }
+
         /* Neonowe przyciski miast i podświetlenie ogłoszenia */
         .city-pill {
             cursor: pointer;
@@ -174,7 +229,7 @@
                     <div class="h-[1px] bg-slate-800 flex-grow"></div>
                 </div>
 
-                <div data-city="wroclaw" class="ad-card card-glow p-6 rounded-2xl border border-slate-800 transition-all duration-300">
+                <div data-city="wroclaw" data-ad-id="vz-883" data-ad-title="Zlecenie #VZ-883 – Awaria - brak prądu" class="ad-card card-glow p-6 rounded-2xl border border-slate-800 transition-all duration-300">
                     <div class="flex justify-between items-center mb-4">
                         <span class="text-yellow-500 font-black italic text-xs uppercase tracking-tighter">Zlecenie #VZ-883</span>
                         <span class="text-slate-500 text-[9px] font-bold uppercase tracking-widest">BEZPŁATNE</span>
@@ -191,7 +246,7 @@
                 </div>
 
                 <!-- POZOSTAŁE OGŁOSZENIA -->
-                <div data-city="warszawa,katowice,wroclaw" class="ad-card card-glow-green p-6 rounded-2xl border border-slate-800 transition-all duration-300">
+                <div data-city="warszawa,katowice,wroclaw" data-ad-id="p2" data-ad-title="Przyjmę zlecenia – Elektryka, teletechnika, montaż kamer" class="ad-card card-glow-green p-6 rounded-2xl border border-slate-800 transition-all duration-300">
                     <div class="flex justify-between items-center mb-4">
                         <span class="bg-green-500/20 text-green-400 text-[9px] font-black uppercase px-2 py-1 rounded border border-green-500/30 italic">
                             PRZYJMĘ ZLECENIA / PODWYKONAWSTWO
@@ -226,7 +281,7 @@
                     <div class="h-[1px] bg-slate-800 flex-grow"></div>
                 </div>
 
-                <div data-city="warszawa" class="ad-card neon-blue p-6 rounded-2xl bg-slate-900 transition-all duration-300">
+                <div data-city="warszawa" data-ad-id="p3" data-ad-title="Szukam pracy – Elektryk z uprawnieniami SEP do 1 kV" class="ad-card neon-blue p-6 rounded-2xl bg-slate-900 transition-all duration-300">
                     <div class="flex justify-between items-center mb-4">
                         <span class="bg-blue-500/20 text-blue-400 text-[9px] font-black uppercase px-2 py-1 rounded border border-blue-500/30 italic">
                             SZUKAM STAŁEJ PRACY / SERWIS
@@ -1187,6 +1242,46 @@
 
     <!-- SKRYPTY JAVASCRIPT -->
     <script>
+        function initAdTimersAndReports() {
+            const DURATION_MS = 30 * 24 * 60 * 60 * 1000;
+            const now = Date.now();
+
+            document.querySelectorAll('.ad-card').forEach((card, idx) => {
+                if (card.querySelector('.ad-meta-bar')) return;
+
+                const adId = card.getAttribute('data-ad-id') || `ad-${idx}`;
+                const adTitle = card.getAttribute('data-ad-title') || (card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : adId);
+                const storageKey = `ad_expire_v1_${adId}`;
+
+                let expireAt = Number(localStorage.getItem(storageKey));
+                if (!expireAt || Number.isNaN(expireAt) || expireAt <= now) {
+                    expireAt = now + DURATION_MS;
+                    try { localStorage.setItem(storageKey, String(expireAt)); } catch (e) {}
+                }
+
+                const diffMs = Math.max(0, expireAt - now);
+                const daysLeft = Math.ceil(diffMs / (24 * 60 * 60 * 1000));
+
+                const subject = encodeURIComponent(`Zgłoszenie naruszenia – ${adTitle}`);
+                const body = encodeURIComponent(`Zgłaszam naruszenie w ogłoszeniu: ${adTitle} (ID: ${adId}).\nPowód zgłoszenia:\n`);
+                const mailHref = `mailto:twojelektryk@hotmail.com?subject=${subject}&body=${body}`;
+
+                const bar = document.createElement('div');
+                bar.className = 'ad-meta-bar';
+                bar.innerHTML = `
+                    <span class="neon-timer-badge" title="Ogłoszenie ważne maksymalnie 30 dni">
+                        <i class="fa fa-hourglass-half"></i>
+                        <span>Ważne jeszcze: ${daysLeft} ${daysLeft === 1 ? 'dzień' : 'dni'} / 30 dni</span>
+                    </span>
+                    <a href="${mailHref}" class="neon-report-link" title="Zgłoś naruszenie regulaminu">
+                        <i class="fa fa-flag"></i>
+                        <span>Zgłoś naruszenie</span>
+                    </a>
+                `;
+                card.appendChild(bar);
+            });
+        }
+
         function scrollToCity(city, btnEl) {
             try {
                 // Aktywny neon na klikniętym przycisku miasta
@@ -1309,7 +1404,10 @@
             }
         }
 
-        window.addEventListener('DOMContentLoaded', checkCookies);
+        window.addEventListener('DOMContentLoaded', () => {
+            checkCookies();
+            initAdTimersAndReports();
+        });
     </script>
     <div class="bg-[#04070f] border-t border-slate-900 py-4 px-4 text-center text-[10px] text-slate-500">
     <div class="container mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
